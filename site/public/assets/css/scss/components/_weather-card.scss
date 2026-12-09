@@ -1,0 +1,78 @@
+.weather-card {
+    padding: $spacing-3 2rem;
+    background-color: $light-blue-50;
+
+    &__title {
+        margin-bottom: $spacing-4;
+        color: $dark-blue-900;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.14;
+    }
+
+    &__icon {
+        display: flex;
+        height: 100%;
+        align-items: center;
+
+        img {
+            height: 100%;
+            max-height: 64px;
+        }
+
+    }
+
+    &__deg {
+        color: $dark-blue-900;
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+
+    &__date {
+        // margin-bottom: $spacing-025;
+        font-size: 1rem;
+        font-weight: 600;
+        text-align: right;
+        line-height: 1.4;
+    }
+
+    &__source {
+        display: block;
+        color: $black-400;
+        font-size: 0.75rem;
+        font-weight: 400;
+        line-height: 1.42;
+        text-align: right;
+    }
+
+    div[class*="col"]:has(.weather-card__deg) {
+        display: flex;
+        align-items: center;
+    }
+
+}
+
+@include respond-min(md) {
+    .weather-card {
+        padding: 2rem;
+
+
+        &__title {
+            font-size: 1.75rem;
+        }
+
+        &__deg {
+            font-size: 2.5rem;
+        }
+
+        &__date {
+            font-size: 1.25rem;
+        }
+
+        &__source {
+            font-size: 0.875rem;
+        }
+    }
+
+}

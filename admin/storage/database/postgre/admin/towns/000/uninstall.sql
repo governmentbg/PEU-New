@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS town_images;
+DROP TABLE IF EXISTS towns;

@@ -1,0 +1,9 @@
+/vendor
+/.vscode
+/.idea
+/public/assets/static
+/tests/phpunit.result.cache
+/tests/dump.log
+/storage/intl/*.php
+.DS_Store
+/tools/composer/

@@ -1,0 +1,27 @@
+.scroll-to-top {
+    position: fixed;
+    display: none;
+
+    // top: 400px;
+    top: calc(100vh - 5rem);
+    // right: 0;
+    right: 0.75rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+
+    transform: rotate(90deg);
+
+    background-color: $dark-blue-100;
+    background-image: url(../images/svg/arrow-left.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 98;
+
+    &:hover,
+    &:focus {
+        background-color: $dark-blue-200;
+    }
+
+}

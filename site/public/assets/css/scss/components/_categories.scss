@@ -1,0 +1,32 @@
+.categories {
+    @include list;
+    display: inline;
+
+    &__item {
+        display: inline-flex;
+        font-size: 1rem;
+        line-height: 1;
+
+        a {
+            display: block;
+            font-weight: 600;
+        }
+
+        &:not(:last-of-type) {
+            &:after {
+                // position: absolute;
+                top: 0;
+                // right: 0;
+                content: " /";
+                font-size: 1rem;
+                display: block;
+                margin-left: $spacing-05;
+                margin-right: 0;
+                width: 8px;
+                height: 14px;
+
+
+            }
+        }
+    }
+}

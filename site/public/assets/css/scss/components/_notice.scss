@@ -1,0 +1,32 @@
+.notice {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: $main-gutter-m;
+    justify-content: space-between;
+    padding: $main-gutter-sm $spacing-3;
+    width: 100%;
+
+    font-size: 1.25rem;
+    line-height: 1.4;
+    background-color: $states-important;
+
+    z-index: 99;
+
+    p {
+        margin-bottom: 0;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}
+
+body:has(.notice) {
+    padding-top: 3rem;
+}
+
+body:has(.notice.d-none) {
+    padding-top: 0;
+}

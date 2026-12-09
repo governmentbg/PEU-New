@@ -1,0 +1,27 @@
+.info-block {
+    // display: flex;
+    // flex-direction: column;
+    // justify-content: center;
+    // align-items: center;
+    gap: $spacing-05;
+    height: 100%;
+    padding: $spacing-2;
+    background-color: $dark-blue-100;
+
+    &__title {
+        margin-bottom: 0;
+        color: var(--dark-primaries-dark-blue-900, #1F3765);
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    &__description {
+        margin-bottom: 0;
+        color: var(--dark-primaries-dark-blue-900, #1F3765);
+        font-size: 0.875rem;
+        line-height: 1.4;
+        text-align: center;
+    }
+}

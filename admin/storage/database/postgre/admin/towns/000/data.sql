@@ -1,0 +1,3 @@
+INSERT INTO modules (name, slug, loaded, classname, pos) VALUES ('towns', 'towns', 1, '\admin\modules\site\towns\TownsModule', 14);
+INSERT INTO templates (name,base,is_default,child_default,widgets,zones) VALUES ('Населени места','towns',0,NULL,'{"widget_main":{"__hidden":"0","__zone":"main"}}','["main"]');
+INSERT INTO permissions (perm, created) VALUES ('towns', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;

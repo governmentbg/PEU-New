@@ -1,0 +1,252 @@
+.banner-carousel {
+    position: relative;
+    width: 100%;
+    // flex item: don't grow to the track's max-content width, stay the visible width
+    min-width: 0;
+    // min-height: 200px;
+    // overflow: hidden;
+
+    &__container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding-top: $main-gutter-l;
+        padding-bottom: $main-gutter-l;
+
+        overflow: hidden;
+
+        &:before,
+        &:after {
+            content: "";
+            position: absolute;
+            display: block;
+            width: 50px;
+            height: 100%;
+            z-index: 1;
+        }
+
+        &:before {
+            top: 0;
+            left: 0;
+            background-image: linear-gradient(90deg, white 45%, transparent 80%)
+        }
+
+        &:after {
+            top: 0;
+            right: 0;
+            background-image: linear-gradient(90deg, transparent 45%, white 80%)
+        }
+
+        &:has(.banner-carousel__prev:disabled) {
+            &:before {
+                display: none;
+            }
+        }
+
+        &:has(.banner-carousel__next:disabled) {
+            &:after {
+                display: none;
+            }
+        }
+    }
+
+    &__track {
+        display: flex;
+        // grows with the items, so banner-carousel.js can observe only the track for size changes
+        width: max-content;
+        // still fills the viewport when there are few items (keeps space-between / space-around working)
+        min-width: 100%;
+        gap: $spacing-2;
+        justify-content: space-between;
+        transition: transform 0.3s ease-in-out;
+    }
+
+
+    &__item {
+        position: relative;
+        // display: flex;
+        // align-items: center;
+        // min-width: 20%;
+        // width: fit-content;
+        // height: 200px;
+        // max-height: 200px;
+
+        // flex: 0 0 fit-content;
+        /* Adjust for 5 images per row */
+        // padding: $main-gutter-xs;
+
+        display: flex;
+        align-items: center;
+        // min-width: 33%;
+        min-width: fit-content;
+        width: fit-content;
+        height: 100px;
+        // min-height: 100px;
+        // max-height: 180px;
+
+        /* flex: 0 0 fit-content; */
+        // padding: 0.25rem;
+
+        // background-color: rgba(0, 0, 0, 0.05);
+
+
+        // img:nth-child(2) {
+        //     width: 100%;
+        //     height: 100%;
+
+        //     display: block;
+        //     object-fit: contain;
+        //     box-shadow: $shadow-xl;
+        //     // filter: drop-shadow(0px 0px 4px #4444dd);
+
+        // }
+
+        // img:first-child {
+        //     position: absolute;
+        //     top: 50%;
+        //     left: 50%;
+        //     transform: translate(-50%, -50%);
+        //     filter: blur(20px);
+        //     z-index: -1;
+        //     opacity: 0.1;
+        //     object-fit: cover;
+        // }
+
+        img {
+
+            width: 100%;
+            height: 100%;
+
+            display: block;
+            object-fit: contain;
+            box-shadow: $shadow-xl;
+        }
+
+        img:nth-child(2) {
+            display: none;
+        }
+    }
+
+    &__nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+    }
+}
+
+.banner-carousel__container {
+    button {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255,255,255,0.6);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-size: 24px;
+        box-shadow: $shadow-xl;
+
+        z-index: 2;
+
+        cursor: pointer;
+
+        &:disabled {
+            opacity: 0;
+            display: none;
+        }
+    }
+
+
+    &:not(:has(.banner-carousel__item:nth-child(5))) {
+        .banner-carousel__track {
+            justify-content: space-around;
+        }
+
+        .banner-carousel__item {
+            min-width: unset;
+            // width: calc(100%/4 - #{$spacing-025});
+        }
+    }
+
+    &:not(:has(.banner-carousel__item:nth-child(4))) {
+        .banner-carousel__item {
+            .banner-carousel__track {
+                justify-content: space-around;
+            }
+
+            // width: calc(100%/3 - #{$spacing-025});
+        }
+    }
+
+    &:not(:has(.banner-carousel__item:nth-child(3))) {
+
+        .banner-carousel__track {
+            justify-content: space-around;
+        }
+
+
+        .banner-carousel__item {
+            // width: fit-content;
+        }
+    }
+
+
+}
+
+.banner-carousel__prev {
+    background-image: url(../images/svg/arrow-left-lblue.svg);
+
+    &:hover,
+    &:focus {
+        background-image: url(../images/svg/arrow-left-lblue.svg);
+    }
+
+}
+
+.banner-carousel__next {
+    background-image: url(../images/svg/arrow-right-lblue.svg);
+
+    &:hover,
+    &:focus {
+        background-image: url(../images/svg/arrow-right-lblue.svg);
+    }
+}
+
+
+
+@include respond-max(md) {
+    .banner-carousel__container {
+        overflow-x: auto;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        button {
+            display: none;
+        }
+    }
+
+    .banner-carousel__item {
+        width: 50%;
+        flex: 0 0 50%;
+    }
+}
+
+@include respond-max(sm) {
+    .banner-carousel__item {
+        width: 100%;
+        flex: 0 0 calc(80% - #{$spacing-4});
+    }
+}
+
+.banner-carousel--light,
+.banner-carousel--medium {
+    &:has(*.banner-carousel__title) {
+        padding-top: $main-gutter-2xl;
+        padding-bottom: $main-gutter-2xl;
+    }
+}

@@ -1,0 +1,3 @@
+INSERT INTO modules (name, slug, loaded, classname, pos) VALUES ('subscribers', 'subscribers', 1, '\admin\modules\site\subscribers\SubscribersModule', 25);
+INSERT INTO permissions (perm, created) VALUES ('subscribers', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('subscribers/update', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;

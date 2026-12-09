@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS meeting_files;
+DROP TABLE IF EXISTS meetings;

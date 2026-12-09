@@ -1,0 +1,396 @@
+// input:not([type="checkbox"]):not([class]),
+input:not([type="checkbox"]),
+textarea,
+select,
+.input {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+
+    background-color: transparent;
+    border-width: 1px;
+    border-color: $black-300;
+    border-radius: 0;
+    border-style: solid;
+
+    color: $black-700;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 0.9;
+
+    outline-offset: 0;
+
+    &:placeholder-shown {
+        color: $black-400;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.3;
+    }
+}
+
+// smaller focus ring for form fields (click and tab); overrides bootstrap's focus glow
+input,
+textarea,
+select,
+.form-control,
+.form-select,
+.form-check-input {
+    &:focus {
+        outline: 1px solid transparent;
+        outline-offset: 0;
+        border-color: $light-blue-900;
+        box-shadow: 0 0 0 1px $light-blue-900;
+    }
+}
+
+select {
+    padding-right: $spacing-2;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    // padding: 10px 35px 10px 10px;
+
+    background-image: url('data:image/svg+xml;utf8,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+    background-size: 20px;
+    cursor: pointer;
+
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+    line-height: 1.75rem;
+
+    &:placeholder-shown {
+        line-height: 1.75rem;
+    }
+}
+
+.input {
+    border-color: transparent;
+}
+
+.flatpickr-current-month {
+    display: flex !important;
+}
+
+.flatpickr-day.today {
+    color: white;
+    background-color: $dark-blue-900 !important;
+}
+
+.flatpickr-day.inRange,
+.flatpickr-day.prevMonthDay.inRange,
+.flatpickr-day.nextMonthDay.inRange,
+.flatpickr-day.today.inRange,
+.flatpickr-day.prevMonthDay.today.inRange,
+.flatpickr-day.nextMonthDay.today.inRange,
+.flatpickr-day:hover,
+.flatpickr-day.prevMonthDay:hover,
+.flatpickr-day.nextMonthDay:hover,
+.flatpickr-day:focus,
+.flatpickr-day.prevMonthDay:focus,
+.flatpickr-day.nextMonthDay:focus {
+    background-color: $dark-blue-100 !important;
+}
+
+.flatpickr-day.today.flatpickr-disabled,
+.flatpickr-day.today.flatpickr-disabled:hover,
+.flatpickr-day.today.prevMonthDay,
+.flatpickr-day.today.nextMonthDay,
+.flatpickr-day.today.notAllowed,
+.flatpickr-day.today.notAllowed.prevMonthDay,
+.flatpickr-day.today.notAllowed.nextMonthDay {
+    background-color: rgba($dark-blue-100, 0.4) !important;
+}
+
+.material-symbols-outlined {
+    font-family: "Material-icon";
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-size: 2rem;
+    color: $dark-blue-900;
+}
+
+input[type="date"] {
+    color: $black-500;
+    // color: transparent;
+    // font-size: 1rem;
+    // font-weight: 400;
+    // line-height: 1.25;
+    position: relative;
+    // color: transparent;
+    /* Hides the native text */
+}
+
+input[type="checkbox"] {
+    display: inline-flex;
+    align-content: center;
+    justify-content: center;
+
+    width: 1.5rem;
+    height: 1.5rem;
+
+    appearance: none;
+    font-size: 2rem;
+    border: 1px solid $black-400;
+    border-radius: 0;
+
+    &:before {
+        content: "";
+        width: calc(1.5rem - 2px);
+        height: calc(1.5rem - 2px);
+        transform: scale(0);
+        background-color: white;
+        border-radius: 0;
+    }
+
+    &:checked::before {
+        transform: scale(1);
+        border-color: $light-blue-900;
+        background-image: url(../images/svg/checkbox-checked-white.svg);
+        background-color: $light-blue-900;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    &+label {
+        margin-left: $main-gutter-sm;
+        font-size: 1rem;
+        // line-height: 1.25;
+
+        cursor: pointer;
+    }
+
+    &[role="switch"] {
+        width: 1.5em;
+        // background-color: red;
+
+        &:checked {
+            background-color: $light-blue-900;
+        }
+
+        &::before {
+            display: none;
+        }
+
+    }
+}
+
+.form-switch {
+    padding-left: 0;
+}
+
+input[type="radio"] {
+    display: inline-flex;
+    align-content: center;
+    justify-content: center;
+
+    width: 1.5rem;
+    height: 1.5rem;
+
+    appearance: none;
+
+    font-size: 2rem;
+    padding: 0rem;
+    border: 1px solid $black-400;
+    border-radius: 50%;
+
+    &:before {
+        content: "";
+        width: 1.4rem;
+        height: 1.4rem;
+        // -webkit-clip-path: polygon(21% 40%, 21% 40%, 8% 54%, 25% 68%, 36% 77%, 47% 65%, 48% 64%, 64% 47%, 75% 35%, 93% 13%, 81% 4%, 36% 54%);
+        // clip-path: polygon(21% 40%, 21% 40%, 8% 54%, 25% 68%, 36% 77%, 47% 65%, 48% 64%, 64% 47%, 75% 35%, 93% 13%, 81% 4%, 36% 54%);
+        // clip-path: polygon(20% 0%, 0% 20%, 30% 50%, 0% 80%, 20% 100%, 50% 70%, 80% 100%, 100% 80%, 70% 50%, 100% 20%, 80% 0%, 50% 30%);
+        transform: scale(0);
+        background-color: $light-blue-900;
+        border-radius: 50%;
+    }
+
+    &:checked::before {
+        transform: scale(0.6);
+    }
+
+    &+label {
+        margin-left: $main-gutter-sm;
+        font-size: 1rem;
+        line-height: 1.25;
+
+        cursor: pointer;
+    }
+}
+
+div:has(> input[type="radio"] + label),
+div:has(> input[type="checkbox"] + label) {
+    display: flex;
+    align-items: flex-start;
+}
+
+
+label,
+legend,
+.label {
+    display: inline-block;
+    margin-bottom: $main-gutter-xxs;
+
+    color: $dark-blue-900;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+// input,
+// textarea,
+// select {
+//     &[required]~label {
+//         &:before {
+//             content: "* ";
+//             color: red;
+//         }
+//     }
+// }
+
+// .row:has(div > input[required]:not([type="radio"]), > textarea[required], > select[required])
+// *:has(> input[required]:not([type="radio"]), > textarea[required], > select[required]) 
+.drop-area__container:has(input[required]),
+*:has(> input[required], > textarea[required], > select[required]) {
+    label {
+        &:after {
+            content: "* ";
+            color: #f40000;
+        }
+
+        &:hover,
+        &:focus {
+            cursor: pointer;
+        }
+    }
+}
+
+// button {
+//     padding: 0.75rem $main-gutter-l;
+
+//     color: $text-inverted;
+//     font-size: 1.125rem;
+//     line-height: 1.33;
+
+//     border-width: 1px;
+//     border-color: transparent;
+//     background-color: $surface-inverted;
+// }
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 10rem;
+    line-height: 1.3;
+    background-color: transparent;
+
+    &:placeholder {
+        font-size: 0.875rem;
+    }
+}
+
+input:not([type="checkbox"]),
+textarea,
+select form,
+.form {
+    .section-title {
+        margin-top: $main-gutter-l;
+        margin-bottom: 0;
+        font-family: "Sofia", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        color: $black-900;
+        text-transform: none;
+    }
+}
+
+fieldset {
+    margin-bottom: $main-gutter-m;
+}
+
+// table:not([class]),
+// thead:not([class]) {
+
+table:not([class]) {
+
+    td,
+    th {
+        padding-top: $main-gutter-sm;
+        padding-bottom: $main-gutter;
+        padding-left: $main-gutter-sm;
+        padding-right: $main-gutter-sm;
+
+        border: 1px solid $black-200;
+
+        &:first-child:not(:last-child) {
+            padding-left: $main-gutter-m;
+
+        }
+
+        &:last-child:not(:first-child) {
+            padding-right: $main-gutter-m;
+        }
+    }
+
+    th {
+        background-color: $dark-blue-200;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    td {
+        // background-color: $surface-secondary;
+        background-color: $dark-blue-50;
+        // border-bottom: 3px solid $surface-primary;
+    }
+
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.form-control {
+    border-color: transparent;
+
+    label {
+        display: inline-block;
+    }
+}
+
+.data-format-input {
+    display: flex !important;
+    padding-right: calc(#{$spacing-1}*2 + 32px);
+
+    background-image: url(../images/svg/input-date.svg);
+    background-repeat: no-repeat;
+    background-position: right #{$spacing-1} center;
+}
+
+
+
+//form validation
+.is-invalid {
+    border: 2px solid #f40000 !important;
+}
+
+.form-control:has(.error-container) {
+    flex-wrap: wrap;
+}
+
+.error-container {
+    flex: 0 0 100%;
+}
+
+.error-message {
+    display: block;
+    font-size: 0.875rem;
+    margin-bottom: $spacing-1;
+    color: #f40000;
+}

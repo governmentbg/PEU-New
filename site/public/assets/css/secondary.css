@@ -1,0 +1,46 @@
+/*   Repo  */
+.main-nav--sticky .toggle-vissibillity{
+    display:block!important;
+}
+
+.toggle-vissibillity > div:not(class){
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.toggle-vissibillity .brand__image{
+    margin-right:0.5rem;
+    height:3rem;
+    min-width:unset;
+    width:unset;
+    aspect-ratio:unset;
+}
+.captcha { width: 100% }
+
+
+/* .a11y-controls {
+    position: unset;
+} */
+
+.a11y-tools__button {
+    width: 1.5rem;
+    height: 1.5rem;
+    min-width: 1.6rem;
+    min-height: 1.6rem;
+    margin-top: 0.25rem;
+    margin-left: 0.7rem;
+    padding: 0;
+
+background-color: transparent;
+border-color: transparent;
+}
+
+.a11y-tools__icon {
+    width: 100%;
+    height: 100%;
+}
+
+.a11y-tools {
+    top: unset;
+}

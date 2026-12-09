@@ -1,0 +1,80 @@
+.page-header {
+    margin-top: $spacing-2;
+    color: $black-900;
+
+    &__intro {
+        margin-bottom: $spacing-5;
+        font-size: 1.5rem;
+        line-height: 1.33;
+    }
+}
+
+.page-title {
+    margin-top: $spacing-10;
+    margin-bottom: $spacing-3;
+
+    color: $black-900;
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1.2;
+
+    span:first-child {
+        display: block;
+        color: $black-700;
+        font-size: 1.125rem;
+        line-height: 1;
+    }
+
+    span:nth-child(2) {
+        display: block;
+        margin-top: $spacing-025;
+        color: $black-600;
+        font-size: 1.75rem;
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+
+    // &+hr {
+    //     margin-bottom: $spacing-7;
+    // }
+}
+
+
+
+.breadcrumbs__item {
+    color: $black-600;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: none;
+}
+
+.page-meta {
+    margin-bottom: $spacing-3;
+    color: $light-blue-900;
+
+    p {
+        font-size: 0.875rem;
+        line-height: 1.42;
+    }
+
+    p span {
+        display: block;
+    }
+}
+
+.share-widget {
+    button {
+        background-color: transparent;
+    }
+}
+
+@include respond-max(md) {
+    .page-header__intro {
+        font-size: 1.3rem;
+    }
+
+    .page-title {
+        font-size: 1.8rem;
+    }
+}

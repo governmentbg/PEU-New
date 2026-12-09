@@ -1,0 +1,192 @@
+.news-card {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding: var(--spacing-2, 1rem) 0;
+    color: $black-500;
+    border-bottom: 1px solid $black-200;
+
+    &:has(.news-card__thumb) {
+        padding-top: 0;
+    }
+
+    // &:after {
+    //     content: "";
+    //     position: absolute;
+    //     bottom: 0;
+    //     left: 0;
+    //     display: block;
+
+    //     width: 100%;
+    //     height: 1px;
+    //     background-color: $black-200;
+    // }
+
+
+
+    &>*:not(:last-child) {
+        margin-bottom: $main-gutter-m;
+    }
+
+    &__thumb {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 380.00/253.33;
+        z-index: 1;
+
+        &>img {
+            width: 100%;
+            aspect-ratio: 380.00/253.33;
+            object-fit: contain;
+        }
+
+        &:not(:has(.news-card__thumb--blur)) {
+            background-image: url(../images/png/news-dummy.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        &--blur {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+
+            img {
+                // width: 100%;
+                aspect-ratio: 380.00/253.33;
+
+                object-fit: cover;
+                filter: blur(10px);
+            }
+        }
+    }
+
+    &__data {
+        padding: 0 $main-gutter-m;
+
+        &>*:not(:last-child) {
+            margin-bottom: $main-gutter;
+        }
+    }
+
+    &__title {
+        color: $black-500;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    &__meta {
+        font-size: 0.875rem;
+        font-weight: 400;
+
+        &>*:not(:last-child) {
+            margin-right: $main-gutter-m;
+        }
+    }
+
+    &:hover,
+    &:focus &.active {
+        color: $light-blue-900;
+        background-color: $dark-blue-50;
+        border-bottom: 1px solid $dark-blue-900;
+    }
+
+    &:has(.u-btn) {
+        &:hover {
+            color: $black-500;
+        }
+    }
+}
+
+.news-card--hover {
+    @include respond-min(lg) {
+        padding-bottom: 0;
+
+        &.news-card {
+            // padding-top: $spacing-2;
+            position: unset;
+            border-bottom: 0;
+        }
+
+        &__container {
+            position: relative;
+        }
+
+        .news-card {
+            &__thumb {
+                display: flex;
+                align-items: center;
+                opacity: 0;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 50%;
+                height: 100%;
+                aspect-ratio: unset;
+
+                transition: opacity 0.1s ease;
+                background-color: white;
+                overflow: hidden;
+
+                z-index: 1;
+
+                &>img {
+                    aspect-ratio: unset;
+                    object-fit: contain;
+                    object-position: center;
+                    height: 100%;
+                    width: 100%;
+                }
+
+                &--blur {
+                    img {
+
+                        aspect-ratio: unset;
+                        width: 100%;
+                        height: 100%;
+
+                    }
+                }
+            }
+
+            &__title {
+                padding-top: $spacing-2;
+                // padding-bottom: $spacing-2;
+            }
+        }
+
+        &.active {
+            background-color: $dark-blue-50;
+
+            .news-card__thumb {
+                opacity: 1;
+                z-index: 1;
+            }
+        }
+    }
+}
+
+
+
+// .horizontal-news-cards {
+//     container-name: horizontal-news-cards;
+//     container-type: inline-size;
+// }
+
+// @container horizontal-news-cards (width > 768px) {
+//     .news-card {
+//         display: flex;
+//         gap: $main-gutter-m;
+//     }
+// }
+
+body:has(.brand-nra) {
+    .news-card {
+        border-bottom: none;
+    }
+}

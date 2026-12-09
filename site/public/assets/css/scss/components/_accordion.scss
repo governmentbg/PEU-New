@@ -1,0 +1,96 @@
+.accordion {
+    --bs-accordion-color: #{$text-color};
+    --bs-accordion-bg: transparent;
+    --bs-accordion-border-color: #{$black-200};
+    --bs-accordion-border-width: 1px;
+    --bs-accordion-border-radius: 0;
+    --bs-accordion-inner-border-radius: 0;
+    --bs-accordion-btn-padding-x: 0;
+    --bs-accordion-btn-padding-y: 1rem;
+    --bs-accordion-btn-color: #{$black-900};
+    --bs-accordion-btn-bg: transparent;
+    --bs-accordion-btn-icon: 0;
+    --bs-accordion-btn-icon-width: 1.25rem;
+    --bs-accordion-btn-icon-transform: rotate(-180deg);
+    --bs-accordion-btn-icon-transition: transform 0.2s ease-in-out;
+    --bs-accordion-btn-active-icon: none;
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    --bs-accordion-body-padding-x: 0;
+    --bs-accordion-body-padding-y: 1rem;
+    --bs-accordion-active-color: var(--bs-primary-text-emphasis);
+    --bs-accordion-active-bg: transparent;
+
+
+
+    &-item {
+        border-radius: 0;
+        border-left-width: 0;
+        border-right: 0;
+
+        &+& {
+            border-top: 0;
+        }
+    }
+
+    &-body {
+        padding-top: $spacing-5;
+        padding-bottom: $spacing-5;
+    }
+
+    &-button {
+        display: flex;
+        gap: $main-gutter;
+
+        color: $black-900;
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.2;
+
+        &:after {
+            content: "";
+            width: 24px;
+            height: 24px;
+            flex: 0 0 24px;
+
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        &[aria-expanded="false"] {
+            &:after {
+                background-image: url(../images/svg/arrow-circle-down-blue.svg);
+            }
+
+        }
+
+        &[aria-expanded="true"] {
+            &:after {
+                background-image: url(../images/svg/arrow-circle-down-blue.svg);
+            }
+        }
+
+        &:not(.collapsed) {
+            box-shadow: none;
+        }
+
+        &:hover,
+        &:focus {
+            background-color: $dark-blue-100;
+        }
+    }
+
+    table {
+        width: 100%;
+
+        tbody {
+            tr td:first-child {
+                max-width: 25ch;
+            }
+
+            tr td a[href*="mailto:"] {
+                display: inline-block;
+                word-break: break-all;
+            }
+        }
+    }
+}

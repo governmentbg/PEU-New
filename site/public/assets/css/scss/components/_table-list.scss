@@ -1,0 +1,107 @@
+.table-list {
+    &__header {
+        margin-bottom: $spacing-2;
+        padding-bottom: $spacing-1;
+
+        color: var(--blacks-black-500, #304166);
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.4;
+
+        border-bottom: 1px solid $black-200;
+    }
+
+    // &__content {}
+
+    &__list {
+        @include list;
+
+        li {
+            &:nth-child(even) {
+                background-color: $black-50;
+            }
+        }
+    }
+}
+
+.mail,
+.event {
+    padding: $spacing-2;
+
+    &__title {
+        color: var(--states-info, #005FCC);
+        font-size: 1.125rem;
+        font-weight: 400;
+        line-height: 1.4
+    }
+
+    &__sender {
+        margin-bottom: $spacing-05;
+        color: var(--blacks-black-500, #304166);
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    &__time {
+        color: var(--blacks-black-500, #304166);
+        font-size: 1rem;
+        line-height: 1.5;
+        /* 150% */
+    }
+
+    &__status {
+        display: block;
+        margin-bottom: 0;
+        margin-left: auto;
+        width: 1.5rem;
+        height: 1.5rem;
+
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+
+        &--unread {
+            background-image: url(../images/svg/mail-unread.svg);
+        }
+
+        &--read {
+            background-image: url(../images/svg/mail-read.svg);
+        }
+
+        &--sent {
+
+            background-image: url(../images/svg/mail-sent.svg);
+        }
+    }
+}
+
+.event {
+    &__sender {
+        margin-bottom: 0;
+    }
+
+    &__title {
+        font-size: 1.5rem;
+        line-height: 1.1;
+        color: $black-500;
+    }
+}
+
+@include respond-max(md) {
+
+    .mail,
+    .event {
+        padding-left: $spacing-05;
+        padding-right: $spacing-05;
+
+        &__time {
+            font-size: 0.875rem;
+        }
+
+        &__status {
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+    }
+}

@@ -1,0 +1,54 @@
+.bgrnd-black-50 {
+    background-color: $black-50;
+}
+
+.bgrnd-db-100 {
+    background-color: $dark-blue-100;
+}
+
+.bgrnd-db-50 {
+    background-color: $dark-blue-50;
+}
+
+.map {
+    width: 100%;
+    height: 350px;
+    z-index: 1;
+}
+
+.contact-column {
+
+    height: 100%;
+    padding: $spacing-2 0;
+    padding-top: $spacing-4;
+    border-bottom: 1px solid $black-200;
+
+    .small-title {
+        span {
+            display: block;
+        }
+    }
+
+    p+p {
+        margin-bottom: $main-gutter-xxs;
+    }
+}
+
+.blue-notice {
+    color: $light-blue-900;
+    display: flex;
+    padding: $spacing-3;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-1;
+    flex: 1 0 0;
+
+    background-color: $light-blue-50;
+    border: 1px dashed $light-blue-500;
+}
+
+.header-info-area {
+    display: flex;
+    height: 100%;
+    align-items: center;
+}

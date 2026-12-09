@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS poll_question_comments;
+DROP TABLE IF EXISTS poll_questions_answered_generalized;
+DROP TABLE IF EXISTS poll_questions_answered;
+DROP TABLE IF EXISTS poll_answered;
+DROP TABLE IF EXISTS poll_question_comments;
+DROP TABLE IF EXISTS poll_question_answers;
+DROP TABLE IF EXISTS poll_questions;
+DROP TABLE IF EXISTS poll_sections;
+DROP TABLE IF EXISTS polls;

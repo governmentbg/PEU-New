@@ -1,0 +1,43 @@
+.more-link {
+    display: flex;
+    align-items: center;
+    margin-left: $main-gutter-xs;
+
+    color: $primary;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-transform: none;
+
+
+    &:after {
+        content: "";
+        display: block;
+        width: 19px;
+        height: 19px;
+        flex: 0 0 19px;
+
+        margin-left: $main-gutter-sm;
+
+        background-image: url(../images/svg/arrow-right-black.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+
+        transition: margin-left 0.3s ease;
+    }
+
+    &:hover,
+    &:focus {
+        color: inherit;
+
+        &:after {
+            margin-left: $main-gutter-m;
+        }
+    }
+}
+
+div[class*="col"]:has(> a.more-link) {
+    display: flex;
+    justify-content: flex-end;
+    //    align-items: center;
+}

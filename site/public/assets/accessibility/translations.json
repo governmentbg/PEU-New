@@ -1,0 +1,38 @@
+{
+    "bg": {
+        "reset": "Нулирай",
+        "fontUp": "Увеличи шрифта",
+        "dyslexic": "За хора с дислексия",
+        "text": "Текстова версия",
+        "yellow": "Жълта тема",
+        "dark": "Тъмна тема",
+        "blue": "Синя тема",
+        "highContrast": "Висок контраст",
+        "default": "Оригинална тема",
+        "toNav": "Към главното меню",
+        "toMain": "Към основното съдържание",
+        "toA11yMenu": "Към инструментите за достъпност",
+        "skipLinks": "Бързи връзки",
+        "changeContrast": "Промени контраста",
+        "logoText": "© Информационно обслужване АД",
+        "a11yTools": "Инструменти за достъпност"
+    },
+    "en": {
+        "reset": "Reset",
+        "fontUp": "Increase font size",
+        "dyslexic": "For dyslexic people",
+        "text": "Text version",
+        "yellow": "Yellow theme",
+        "dark": "Dark theme",
+        "blue": "Blue theme",
+        "highContrast": "High contrast",
+        "default": "Default theme",
+        "toNav": "Skip to main menu",
+        "toMain": "Skip to main content",
+        "toA11yMenu": "Skip to accessibility tools",
+        "skipLinks": "Skip links",
+        "changeContrast": "Change contrast",
+        "logoText": "© Information Services Jsc",
+        "a11yTools": "Accessibility tools"
+    }
+}
