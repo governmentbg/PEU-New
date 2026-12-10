@@ -1,0 +1,14 @@
+INSERT INTO modules (name, slug, loaded, classname, pos) VALUES ('procurements', 'procurements', 1, '\admin\modules\site\procurements\ProcurementsModule', 20);
+INSERT INTO procurement_types (name) VALUES ('Открита');
+INSERT INTO procurement_types (name) VALUES ('Ограничена');
+INSERT INTO procurement_types (name) VALUES ('Публично състезание');
+INSERT INTO procurement_types (name) VALUES ('Пряко договаряне');
+INSERT INTO procurement_types (name) VALUES ('Състезателна процедура с договаряне');
+INSERT INTO procurement_types (name) VALUES ('Състезателен диалог');
+INSERT INTO procurement_types (name) VALUES ('Партньорство за иновации');
+INSERT INTO procurement_types (name) VALUES ('Процедури за социални и специални услуги');
+INSERT INTO permissions (perm, created) VALUES ('procurements', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO templates (name,base,is_default,child_default,widgets,zones) VALUES ('Обществени поръчки','procurements',0,NULL,'{"widget_main":{"__hidden":"0","__zone":"main"}}','["main"]');
+INSERT INTO permissions (perm, created) VALUES ('procurements/create', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('procurements/update', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('procurements/delete', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;

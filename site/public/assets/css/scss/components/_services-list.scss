@@ -1,0 +1,126 @@
+.services-list {
+    @include list;
+    color: $black-500;
+
+    li {
+        &:not(:last-of-type) {
+            margin-bottom: $spacing-3;
+        }
+    }
+
+    a:not([class]) {
+        color: inherit;
+        line-height: 1.5;
+    }
+
+    &__title {
+        margin-top: $main-gutter-xxs;
+        color: inherit;
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.5;
+
+        a {
+            display: block;
+            color: $light-blue-900;
+
+            &::before {
+                display: none;
+            }
+        }
+
+    }
+
+    &__description {
+        margin-top: $spacing-1;
+        padding-left: calc(1.5rem + 0.5rem);
+        color: $black-500;
+    }
+
+    &__link {
+        color: $light-blue-900;
+        ;
+    }
+
+    small {
+        display: inline-block;
+        padding-left: calc(1.5rem + 0.5rem);
+    }
+}
+
+.availability {
+    display: inline-flex;
+    align-self: flex-start;
+    width: 1.75rem;
+    flex: 0 0 1.75rem;
+    padding: 0.125rem 0.3125rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.625rem;
+
+    color: var(--blacks-black-500, #304166);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
+
+
+    &:before {
+        content: "";
+    }
+
+
+    &--NA {
+        background: var(--color-blacks-50, #EAECF0);
+
+        &:before {
+            content: "-";
+        }
+    }
+
+    &--X {
+        background: var(--color-light-primaries-200, #B8E3FF);
+
+        &:before {
+            content: "X";
+        }
+    }
+
+    &--X1 {
+        color: white;
+        background: var(--color-states-info, #005FCC);
+
+        &:before {
+            content: "X1";
+        }
+    }
+
+    &--X2 {
+        color: white;
+        background: var(--color-blacks-600, #2C3B5D);
+
+        &:before {
+            content: "X2";
+        }
+    }
+
+    &__title {
+        margin-top: $spacing-4;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+}
+
+.legend-customs {
+    margin-top: $spacing-4;
+    margin-bottom: $spacing-4;
+    font-size: 0.875rem;
+
+    &__title {
+        margin-bottom: $spacing-2;
+        color: var(--blacks-black-500, #304166);
+        font-size: 1.25rem;
+        line-height: 1.4;
+
+    }
+}

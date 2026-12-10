@@ -1,0 +1,126 @@
+.page-gallery {
+    width: 100%;
+    margin-top: $spacing-2;
+    margin-bottom: $spacing-3;
+
+    &__leading {
+        position: relative;
+        width: 100%;
+        margin-bottom: 20px;
+        z-index: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 16/9;
+            // object-fit: cover;
+            object-fit: contain;
+        }
+    }
+
+    &__navigation {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+
+
+        button {
+            position: relative;
+            flex-basis: 1;
+            flex-grow: 1;
+            background-color: transparent;
+            background-repeat: no-repeat;
+
+            &:after {
+                position: absolute;
+                content: "";
+                width: 40px;
+                height: 40px;
+                background-color: white;
+                border-radius: 50%;
+                background-size: 20px;
+
+            }
+
+            &:hover,
+            &:focus {
+                box-shadow: none;
+            }
+        }
+
+        &__prev {
+            &:after {
+                left: 0;
+                background-image: url(../images/svg/arrow-left-lblue.svg);
+                background-position: center;
+            }
+        }
+
+        &__next {
+            &:after {
+                right: 0;
+                background-image: url(../images/svg/arrow-right-lblue.svg);
+                background-position: center;
+            }
+
+        }
+
+        z-index: 3;
+    }
+
+    &__thumbs {
+        margin-top: $spacing-3;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        // justify-content: space-between;
+    }
+
+    &__thumb {
+        flex: 0 0 calc(20% - 2px);
+
+        img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            cursor: pointer;
+
+        }
+
+        img.active {
+            outline: 4px solid $light-blue-900;
+            outline-offset: -4px;
+
+        }
+    }
+}
+
+
+@include respond-min(lg) {
+
+    .col-lg-12 .page-gallery,
+    .col-lg-12 .page-video {
+        width: 66.66%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .col-lg-12:has(.page-gallery) {
+        // display: flex;
+        // align-items: center;
+    }
+}
+
+.page-gallery:not(:has(.page-gallery__thumb:nth-child(2))) {
+
+    button,
+    .page-gallery__thumbs {
+        display: none;
+    }
+}

@@ -1,0 +1,15 @@
+.footer-bottom {
+    ul {
+        @include list;
+        display: flex;
+        gap: $main-gutter;
+
+        li {
+            display: inline-block;
+        }
+
+        a {
+            font-size: 0.75rem;
+        }
+    }
+}

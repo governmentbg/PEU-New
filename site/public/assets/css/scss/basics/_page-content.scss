@@ -1,0 +1,86 @@
+.page-content {
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        &:not([class]) {
+            color: $black-900;
+        }
+    }
+
+    h1:not([class]) {
+        font-size: 2.5rem;
+        font-weight: 600;
+        line-height: 1.1;
+        /* 110% */
+    }
+
+    h2:not([class]) {
+        margin-bottom: $spacing-3;
+        font-size: 2.5rem;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+
+    h3:not([class]) {
+        margin-bottom: $spacing-2;
+        font-size: 2rem;
+        font-weight: 400;
+        line-height: 1.12;
+    }
+
+    h4:not([class]) {
+        margin-bottom: $spacing-2;
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.14;
+    }
+
+    h5:not([class]) {
+        margin-bottom: $spacing-2;
+        font-size: 1.5rem;
+        font-weight: 400;
+        line-height: 1.33;
+    }
+
+    h6:not([class]) {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.4;
+        /* 140% */
+    }
+
+    hr {
+        border-color: $black-200;
+    }
+
+    img:not([class]) {
+        padding-right: $spacing-2;
+        padding-bottom: $spacing-2;
+    }
+
+    ol,
+    ul {
+        li {
+            list-style-position: inside;
+        }
+    }
+
+    a[target="_blank"]:not([class]) {
+        position: relative;
+        // display: inline;
+        padding-right: 1.5rem;
+
+        background-image: url(../images/svg/arrow-circle-up-bold.svg);
+        background-repeat: no-repeat;
+        background-size: 1rem;
+        background-position: right 0.3rem center;
+    }
+}
+
+.section {
+    margin-bottom: $main-gutter *10;
+}

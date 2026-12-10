@@ -1,0 +1,107 @@
+.event-calendar {
+    width: 100%;
+    padding-top: 0;
+
+    button,
+    span {
+        background-color: unset;
+        color: $black-900;
+    }
+
+    &__wrapper {
+        position: sticky;
+        top: 120px;
+    }
+
+    .vanilla-calendar {
+        width: 100%;
+
+        &-header {
+            min-height: $main-gutter * 4;
+        }
+
+        &-month {
+            color: $black-900;
+            font-size: 1.125rem;
+        }
+
+        &-week {
+            &__day {
+                color: $black-900;
+            }
+        }
+
+        &-day {
+            aspect-ratio: 1/1;
+
+            // display: flex;
+            // justify-content: center;
+            // align-items: center;
+
+            // border-radius: 50%;
+            // border: 1px solid var(--light-primaries-light-blue-900, #006EB5);
+            // background: var(--dark-primaries-dark-blue-50, #EEF2F9);
+
+            &:hover,
+            &:focus {
+                color: inherit;
+            }
+
+            &__btn {
+                font-size: 0.875rem;
+                padding: 0.87rem;
+
+                &_today {
+                    font-weight: 900;
+                }
+
+                &_weekend {
+                    color: $dark-blue-600;
+
+                    &:hover,
+                    &:focus {
+                        background-color: blue;
+                    }
+
+                    &.vanilla-calendar-day__btn_today {
+                        color: $black-900;
+                    }
+
+                    &.vanilla-calendar-day__btn_selected,
+                    &.vanilla-calendar-day__btn_holiday.vanilla-calendar-day__btn_selected,
+                    &.vanilla-calendar-day__btn_selected:hover,
+                    &.vanilla-calendar-day__btn_holiday.vanilla-calendar-day__btn_selected:hover {
+                        background-color: $dark-blue-600;
+                        color: $black-900;
+                    }
+                }
+
+                &_selected {
+                    background-color: $black-900;
+
+                    &,
+                    &:hover,
+                    &:focus {
+                        background-color: $black-900;
+                    }
+                }
+            }
+
+            .has-event {
+                background-color: $dark-blue-50;
+                border-radius: 50%;
+                border: 1px solid $light-blue-900;
+            }
+        }
+    }
+}
+
+.vanilla-calendar-arrow.vanilla-calendar-arrow_prev:before {
+    background-image: url(../images/svg/chevron-left-blue.svg);
+    transform: rotate(0deg) !important;
+}
+
+.vanilla-calendar-arrow.vanilla-calendar-arrow_next:before {
+    background-image: url(../images/svg/chevron-left-blue.svg);
+    transform: rotate(-180deg) !important;
+}

@@ -1,0 +1,93 @@
+.carousel-mini {
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+.carousel-mini-slides {
+    position: relative;
+    min-height: 100%;
+    min-width: 100%;
+}
+.carousel-mini-item {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    min-height: 100%;
+    transition: visibility 0.5s, opacity 0.5s linear;
+}
+.carousel-mini-item-visible {
+    visibility: visible;
+    opacity: 1;
+}
+.carousel-mini-item-invisible {
+    visibility: hidden;
+    opacity: 0;
+}
+.carousel-mini-prev,
+.carousel-mini-next {
+    /* display: none; */
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%);
+    height: 40px;
+    width: 40px;
+    font-size: 24px;
+    font-weight: bold;
+    opacity: 0.7;
+    color: darkgray;
+    background-color: lightgray;
+    text-align: center;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+.carousel-mini-prev:hover,
+.carousel-mini-next:hover {
+    opacity: 1;
+}
+.carousel-mini-prev {
+    left: 30px;
+}
+.carousel-mini-next {
+    right: -15px;
+}
+.carousel-mini-next::before {
+    color: black;
+    content: '\232a';
+}
+.carousel-mini-prev::before {
+    color: black;
+    content: '\2329';
+}
+/* .carousel-mini img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+} */
+.carousel-mini-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding-top: 10px;
+
+    z-index: 10;
+}
+.carousel-mini-nav-btn {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    color: white;
+    border-radius: 50%;
+    border: none;
+    background-color: white;
+}
+.carousel-mini-nav-btn--active {
+    background-color: #015bb5;
+}
+
+.carousel-mini-title {
+}

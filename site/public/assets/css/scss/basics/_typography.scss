@@ -1,0 +1,181 @@
+@font-face {
+    font-family: "Material-icon";
+    // src: url(../fonts/material-symbols-outlined.woff2);
+    src: url(../fonts/MaterialSymbolsOutlined-Regular.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Sofia";
+    src: url(../fonts/sofia/SofiaSans-Regular.woff);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Sofia";
+    src: url(../fonts/sofia/SofiaSans-SemiLight.woff);
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Sofia";
+    src: url(../fonts/sofia/SofiaSans-Medium.woff);
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Sofia";
+    src: url(../fonts/sofia/SofiaSans-SemiBold.woff);
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Sofia";
+    src: url(../fonts/sofia/SofiaSans-Bold.woff);
+    font-weight: 700;
+    font-style: normal;
+}
+
+body {
+    font-family: "Sofia", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    font-weight: normal;
+    text-rendering: geometricPrecision;
+    color: $black-900;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: "Sofia", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    //     word-break: break-word;
+    //     overflow-wrap: break-word;
+    //     hyphens: auto;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:not([class]) {
+    color: $light-blue-900;
+}
+
+p:not([class]) {
+    &:only-of-type {
+        margin-bottom: 0;
+    }
+}
+
+.small-title {
+    color: $black-500;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.text-big-xl {
+    color: inherit;
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    /* 3.6rem */
+}
+
+.section-title {
+    color: $black-900;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.14
+}
+
+// .page-title {
+//     color: $secondary;
+//     font-size: 2rem;
+//     letter-spacing: -0.5px;
+//     line-height: 4rem;
+//     // color: $primary-blue;
+//     margin-bottom: $main-gutter * 1.5;
+// }
+
+.widget-title {
+    color: $light-blue-900;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.form-title {
+    // color: $primary-blue-dark;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.footer-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+// @include respond-max(md) {
+//     .page-title {
+//         font-size: 1.8rem;
+//         line-height: 1.3;
+//     }
+// }
+
+.page-content a:not([class]),
+.accordion-body a:not([class]) {
+    display: inline;
+    color: $light-blue-900;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+.target-blank,
+.services-list__link {
+    display: inline-flex;
+    gap: $main-gutter;
+
+    color: $dark-blue-900;
+
+    &:before {
+        content: "";
+
+        width: 1.5rem;
+        height: 1.5rem;
+        flex: 0 0 1.5rem;
+        background-image: url(../images/svg/arrow-circle-up-bold.svg);
+        background-repeat: no-repeat;
+    }
+}
+
+
+
+.services-list a[target="_blank"]:not([class]),
+.target-blank {
+    display: inline-flex;
+    gap: $main-gutter;
+
+    color: $light-blue-900;
+}
+
+main a[href*="mailto:"],
+main a[href*="tel:"] {
+    text-decoration: underline;
+}

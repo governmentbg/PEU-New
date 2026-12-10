@@ -1,0 +1,34 @@
+.spacer {
+    margin-bottom: $main-gutter;
+}
+
+.spacer-m {
+    margin-bottom: $main-gutter-m;
+    }
+.spacer-sm{margin-bottom:$main-gutter-sm;}
+
+.spacer-xs {
+    margin-bottom:$main-gutter-xs;
+}
+
+.spacer-xxs {
+    margin-bottom: $main-gutter-xxs;
+}
+
+.spacer-l {
+    margin-bottom: $main-gutter-l;
+}
+
+.spacer-xl {
+    margin-bottom: $main-gutter-xl;
+}
+
+.spacer-2xl {
+    margin-bottom: $main-gutter-2xl;
+}
+
+
+div[class*="spacer"]{
+    display: block;
+    border: 1px solid rgba($secondary, 0.2);
+}

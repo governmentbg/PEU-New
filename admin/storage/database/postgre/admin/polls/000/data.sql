@@ -1,0 +1,13 @@
+INSERT INTO modules (name, slug, loaded, classname, pos) VALUES ('polls', 'polls', 1, '\admin\modules\site\polls\polls\PollsModule', 18);
+INSERT INTO modules (name, slug, loaded, classname, pos) VALUES ('sections', 'sections', 1, '\admin\modules\site\polls\sections\SectionsModule', 19);
+INSERT INTO permissions (perm, created) VALUES ('polls', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('sections', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO templates (name,base,is_default,child_default,widgets,zones) VALUES ('Анкети','polls',0,NULL,'{"widget_main":{"__hidden":"0","__zone":"main"}}','["main"]');
+INSERT INTO permissions (perm, created) VALUES ('polls/create', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('polls/update', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('polls/delete', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('polls/results', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('polls/export', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('sections/create', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('sections/update', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('sections/delete', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;

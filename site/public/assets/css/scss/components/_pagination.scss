@@ -1,0 +1,112 @@
+.pagination {
+    display: flex;
+    justify-content: center;
+
+    &__list {
+        display: flex;
+        list-style: none;
+        padding-left: 0;
+
+        li {
+            display: inline-block;
+        }
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        height: 100%;
+        padding: 0.625rem 1.25rem;
+        border: 1px solid transparent;
+
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 50px;
+
+        color: var(--dark-primaries-dark-blue-900, #1F3765);
+        font-size: 1.25rem;
+        line-height: 1.4;
+
+        &:hover,
+        &:focus {
+            color: inherit;
+            background-color: $dark-blue-50;
+        }
+
+
+        &.active {
+            color: $dark-blue-900;
+            border-color: var(--dark-primaries-dark-blue-200, #BACAE8);
+            background-color: var(--dark-primaries-dark-blue-200, #BACAE8);
+        }
+
+        &.disabled {
+            color: $secondary;
+        }
+
+        &--first {
+            background-image: url(../images/svg/pagination-first.svg);
+
+            &:hover,
+            &:focus {
+                background-image: url(../images/svg/pagination-first-hover.svg);
+            }
+
+            &.disabled {
+                background-image: url(../images/svg/pagination-first-disabled.svg);
+            }
+
+        }
+
+        &--prev {
+            background-image: url(../images/svg/pagination-prev.svg);
+
+            &:hover,
+            &:focus {
+                background-image: url(../images/svg/pagination-prev-hover.svg);
+            }
+
+            &.disabled {
+                background-image: url(../images/svg/pagination-prev-disabled.svg);
+            }
+        }
+
+        &--next {
+            background-image: url(../images/svg/pagination-next.svg);
+
+            &:hover,
+            &:focus {
+                background-image: url(../images/svg/pagination-next-hover.svg);
+            }
+
+            &.disabled {
+                background-image: url(../images/svg/pagination-next-disabled.svg);
+            }
+        }
+
+        &--last {
+            background-image: url(../images/svg/pagination-last.svg);
+
+            &:hover,
+            &:focus {
+                background-image: url(../images/svg/pagination-last-hover.svg);
+            }
+
+            &.disabled {
+                background-image: url(../images/svg/pagination-last-disabled.svg);
+            }
+        }
+
+
+    }
+}
+
+@include respond-max(md) {
+    .pagination {
+        &__list {
+            flex-wrap: wrap;
+        }
+    }
+}

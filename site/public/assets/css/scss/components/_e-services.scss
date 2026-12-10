@@ -1,0 +1,18 @@
+.e-services {
+
+    &__list {
+        @include list;
+
+        li {
+            padding-top: $spacing-2;
+            padding-bottom: $spacing-2;
+            border-bottom: 1px solid $black-200;
+        }
+    }
+}
+
+.e-service {
+    &__link {
+        color: $light-blue-900;
+    }
+}

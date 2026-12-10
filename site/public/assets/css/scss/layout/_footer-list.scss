@@ -1,0 +1,9 @@
+.footer-list {
+    @include list;
+
+    li:not(:last-child) {
+        margin-bottom: $main-gutter-xs;
+    }
+
+
+}

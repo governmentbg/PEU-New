@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS video_files;
+DROP TABLE IF EXISTS video_tags;
+DROP TABLE IF EXISTS videos;

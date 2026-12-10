@@ -1,0 +1,234 @@
+.egov-login {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &>.row {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    &__toggle {
+        display: flex;
+        align-items: center;
+        gap: $spacing-1;
+
+        color: var(--blacks-black-500, #304166);
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.5;
+        background-color: transparent;
+
+        &:before,
+        &:after {
+            display: block;
+            width: 1.5rem;
+            height: 1.5rem;
+            flex: 0 0 1.5rem;
+
+            background-repeat: no-repeat;
+        }
+
+        &:before {
+            content: "";
+            background-image: url(../images/svg/profile.svg);
+            background-size: contain;
+        }
+
+        &:after {
+            content: "";
+            background-image: url(../images/svg/chevron-down-dark.svg);
+        }
+
+        &[href] {
+            padding: 0.625rem 1rem;
+
+            &:after {
+                display: none;
+            }
+        }
+
+        &:hover,
+        &:focus {
+            color: $light-blue-900;
+
+            background-color: transparent;
+            box-shadow: none;
+
+            &:before {
+                background-image: url(../images/svg/profile-blue.svg);
+            }
+
+            &:after {
+                background-image: url(../images/svg/chevron-down-blue.svg);
+            }
+        }
+
+        &[aria-expanded="true"] {
+            color: var(--blacks-black-500, #304166);
+
+            &:before {
+                content: "";
+                background-image: url(../images/svg/profile.svg);
+                background-size: contain;
+            }
+
+            &:after {
+                content: "";
+                background-image: url(../images/svg/chevron-up-dark.svg);
+            }
+
+        }
+    }
+
+    &__menu {
+        padding: $spacing-2 $spacing-3 ;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-2, 1rem);
+
+        border-radius: 0;
+        border: 1px solid var(--Neutral-200, #E2E8F0);
+        background: var(--Basic-White, #FFF);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.10), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+        ul {
+            @include list;
+
+            li {
+                margin-top: $spacing-2;
+                margin-bottom: $spacing-2;
+
+                a {
+                    color: $light-blue-900;
+                    ;
+                }
+            }
+        }
+    }
+
+    &__register {}
+
+    hr {
+        margin-top: $spacing-3;
+        margin-bottom: $spacing-3;
+        border-bottom-color: $black-200;
+    }
+
+    small {
+        color: $black-500;
+    }
+
+    .u-login {
+        padding-right: 0;
+    }
+}
+
+.contact-center {
+    justify-content: flex-end;
+    align-items: center;
+
+
+    font-size: 0.875rem;
+
+    a {
+        color: $light-blue-900;
+        ;
+        // text-decoration: underline;
+    }
+}
+
+@media screen and (min-width: 992px) and (max-width:1400px) {
+    .egov-login {
+
+        &__toggle,
+        & .u-exit {
+            margin-left: auto;
+        }
+    }
+}
+
+@include respond-min(xl) {
+    .egov-login {
+
+        &__toggle,
+        .u-login {
+            width: 100%;
+            // padding: 0.625rem 1rem;
+            align-items: center;
+            background-color: transparent;
+        }
+    }
+
+    .contact-center {
+        margin-top: $spacing-1;
+        margin-bottom: $spacing-2;
+
+        &>* {
+            display: flex;
+            justify-content: flex-end;
+        }
+    }
+}
+
+
+
+@include respond-max(xl) {
+    .egov-login {
+        &>.row {
+            width: 100%;
+            justify-content: space-between;
+
+        }
+
+        &:not(.col-lg) {
+            box-shadow: 0px -5px 30px -10px rgba(0, 0, 0, 0.2), 0px -2px 10px -5px rgba(0, 0, 0, 0.25);
+            background-color: $dark-blue-50;
+        }
+    }
+
+    .contact-center {
+        // display: none;
+        justify-content: flex-start;
+        align-items: center;
+        margin-top: 0;
+        margin-bottom: $spacing-1;
+    }
+}
+
+@include respond-max(lg) {
+    .egov-login {
+        box-shadow: 0px -5px 30px -10px rgba(0, 0, 0, 0.2), 0px -2px 10px -5px rgba(0, 0, 0, 0.25);
+        background-color: $dark-blue-50;
+    }
+}
+
+@include respond-max(md) {
+    .egov-login {
+        max-width: unset;
+        width: calc(100% + 2.25rem);
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+
+        box-shadow: 0px -5px 30px -10px rgba(0, 0, 0, 0.2);
+        background-color: $dark-blue-50;
+
+        &>.row {
+            width: 100%;
+            justify-content: space-between;
+
+        }
+    }
+}
+
+@media screen and (min-width: 1200px) and (max-width: 1399.5px) {
+    .egov-login {
+
+        &__toggle,
+        .u-login {
+            // font-size: 0.875rem;
+        }
+    }
+}

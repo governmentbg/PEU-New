@@ -1,0 +1,260 @@
+.u-list {
+    @include list;
+
+    li {
+        padding: $main-gutter-xs 0;
+    }
+
+    &--before {
+        width: fit-content;
+
+        &>li {
+            position: relative;
+
+            &:before {
+                content: "";
+                display: block;
+                position: absolute;
+                top: 0.25rem;
+                width: 3px;
+                height: 2.15rem;
+                background-color: $dark-blue-200;
+            }
+        }
+    }
+
+    &--horizontal {
+        // display: flex;
+        // gap: 1rem;
+
+
+        li {
+            display: inline-block;
+
+
+            &:not(:last-child) {
+                padding-right: $spacing-1;
+            }
+        }
+    }
+}
+
+.mobile-vissible {
+    display: block;
+}
+
+.table-even-odd {
+    tbody {
+
+        tr th,
+        tr td {
+            padding-top: $spacing-2;
+            padding-bottom: $spacing-2;
+        }
+
+        tr:nth-child(even) {
+            background-color: $dark-blue-50;
+        }
+
+    }
+}
+
+.table-th {
+    color: $black-500;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+@include respond-min(lg) {
+    .mobile-vissible {
+        display: none;
+    }
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.u-more-link {
+    display: inline-block;
+    text-decoration: underline;
+}
+
+hr.hr-grey {
+    border-color: $black-200;
+}
+
+section,
+.section {
+    hr {
+        margin-top: $main-gutter-xl;
+        margin-bottom: $main-gutter-xl;
+        border-bottom-color: $black-200;
+        border-bottom-width: 1px;
+
+
+    }
+
+    a:not([class]) {
+        color: $light-blue-900;
+    }
+}
+
+
+
+.u-role {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: $spacing-025 $spacing-1 ;
+
+    span {
+        display: block;
+        grid-column: 2/3;
+        font-size: 0.75rem;
+    }
+
+    &:before {
+        content: "";
+        grid-column: 1/2;
+        width: 1.5rem;
+        flex: 0 0 1.5rem;
+
+        background-repeat: no-repeat;
+        background-image: url(../images/svg/login-grey.svg);
+    }
+
+    &.active {
+        color: $black-500;
+    }
+}
+
+.u-exit {
+    display: flex;
+    gap: $spacing-1;
+    align-items: center;
+
+    &::after {
+        content: "";
+        display: block;
+        width: 1.5rem;
+        height: 1.5rem;
+        flex: 0 0 1.5rem;
+
+        background-repeat: no-repeat;
+        background-image: url(../images/svg/exit.svg);
+    }
+
+    &:hover,
+    &:focus {
+
+
+        &:after {
+            background-image: url(../images/svg/exit-blue.svg);
+        }
+    }
+}
+
+.u-login {
+    color: var(--blacks-black-500, #304166);
+    display: flex;
+    gap: $spacing-1;
+    align-items: center;
+
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    background-color: transparent;
+
+    &::after {
+        content: "";
+        display: block;
+        width: 1.5rem;
+        height: 1.5rem;
+        flex: 0 0 1.5rem;
+
+        background-repeat: no-repeat;
+        background-image: url(../images/svg/login.svg);
+    }
+
+    &:hover,
+    &:focus {
+        color: $light-blue-900;
+
+        &:after {
+            background-image: url(../images/svg/login-blue.svg);
+        }
+    }
+}
+
+@include respond-max(lg) {
+    .mobile-invisible {
+        visibility: hidden;
+        width: 1px;
+        flex: 0 0 1px;
+    }
+}
+
+.filter-list {
+    margin-bottom: $spacing-5;
+
+    li:not(:last-child) {
+        margin-bottom: $spacing-3;
+    }
+}
+
+.msg {
+    margin-top: $spacing-2;
+    margin-bottom: $spacing-2;
+
+    // display: flex;
+    padding: 0.625rem 1rem;
+    align-items: center;
+    gap: var(--spacing-1, 0.5rem);
+
+    font-weight: 600;
+    line-height: 1.5;
+
+    background-color: $dark-blue-50;
+
+    &:first-child {
+        margin-top: 0;
+    }
+
+    p:only-child {
+        margin-bottom: 0;
+    }
+
+    &--important {
+        color: white;
+        background-color: $states-disaster-900;
+    }
+
+}
+
+.u-tag {
+    display: inline-block;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.85rem;
+    line-height: 1.33;
+
+    &--blue {
+        color: white;
+        font-weight: 700;
+        background-color: $light-blue-900;
+    }
+
+    &--light {
+        color: $text-color;
+        text-transform: uppercase;
+        background-color: $dark-blue-100;
+        letter-spacing: 0.03rem;
+    }
+
+    &--border {
+        color: $black-500;
+        letter-spacing: 0.03rem;
+        border: 1px solid $black-300;
+    }
+}

@@ -1,0 +1,36 @@
+.document-list {
+    @include list;
+
+    li {
+        &:not(:last-child) {
+            margin-bottom: $spacing-2;
+        }
+
+
+    }
+}
+
+.document {
+    display: flex;
+    flex-direction: column;
+    gap: $main-gutter;
+    padding: $spacing-05 ;
+    padding-left: calc(#{$spacing-2} + 2rem);
+
+    color: var(--blacks-black-500, #304166);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    background-image: url(../images/svg/document.svg);
+    background-repeat: no-repeat;
+    background-size: 2rem;
+    background-position: left #{$spacing-1} top #{$spacing-1};
+
+    span {
+        display: block;
+        color: var(--light-primaries-light-blue-900, #006EB5);
+        font-size: 0.875rem;
+        line-height: 1.42
+    }
+}

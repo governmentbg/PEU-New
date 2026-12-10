@@ -1,0 +1,87 @@
+.social-list {
+    @include list;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.62rem;
+
+
+}
+
+.social-link {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+
+    background-position: center;
+    background-size: 100%;
+    background-repeat: no-repeat;
+
+    &--facebook {
+        background-image: url(../images/svg/social-fb.svg);
+    }
+
+    &--insta {
+        background-image: url(../images/svg/social-insta.svg);
+    }
+
+    &--lin {
+        background-image: url(../images/svg/social-lin.svg);
+    }
+
+    &--x {
+        background-image: url(../images/svg/social-x.svg);
+    }
+
+    &--yt {
+        background-image: url(../images/svg/social-yt.svg);
+    }
+
+    &--tt {
+        background-image: url(../images/svg/social-tt.svg);
+    }
+
+    &--link {
+        background-image: url(../images/svg/social-link.svg);
+    }
+
+    &--rss {
+        background-image: url(../images/svg/social-rss.svg);
+    }
+}
+
+.footer-social {
+    .social-link {
+
+        &--facebook {
+            background-image: url(../images/svg/social-fb-white.svg);
+        }
+
+        &--insta {
+            background-image: url(../images/svg/social-insta-white.svg);
+        }
+
+        &--lin {
+            background-image: url(../images/svg/social-lin-white.svg);
+        }
+
+        &--x {
+            background-image: url(../images/svg/social-x-white.svg);
+        }
+
+        &--yt {
+            background-image: url(../images/svg/social-yt-white.svg);
+        }
+
+        &--tt {
+            background-image: url(../images/svg/social-tt-white.svg);
+        }
+
+        &--link {
+            background-image: url(../images/svg/social-link-white.svg);
+        }
+
+        &--rss {
+            background-image: url(../images/svg/social-rss-white.svg);
+        }
+    }
+}

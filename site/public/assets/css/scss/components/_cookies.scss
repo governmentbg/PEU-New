@@ -1,0 +1,21 @@
+.cookies {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    z-index: 10;
+
+    padding: $spacing-2 $spacing-10;
+    background-color: $dark-blue-50;
+}
+
+.cookies-popup {
+    display: block;
+}
+
+@include respond-max(md) {
+    .cookies {
+        padding: $spacing-2;
+    }
+}

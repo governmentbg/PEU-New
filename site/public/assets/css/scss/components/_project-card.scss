@@ -1,0 +1,56 @@
+.project-card {
+    position: relative;
+    display: flex;
+    height: 100%;
+    padding-top: $spacing-2;
+    padding-bottom: $spacing-2;
+    gap: $main-gutter-m;
+
+
+
+
+    &__title {
+        color: $black-500;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.4
+    }
+
+    &:before {
+        order: 2;
+        content: "";
+        width: 2rem;
+        height: 2rem;
+        flex: 0 0 2rem;
+
+        background-image: url(../images/svg/arrow-right-lblue-900.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    &:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 1px;
+        width: 100%;
+        background-color: $black-200;
+    }
+
+    &:hover,
+    &:focus {
+        .project-card__title {
+            color: $light-blue-900;
+        }
+
+        &:before {
+            background-image: url(../images/svg/arrow-right-lblue-900-thick.svg);
+        }
+
+        &:after {
+            height: 3px;
+            background-color: $light-blue-900;
+        }
+    }
+}
