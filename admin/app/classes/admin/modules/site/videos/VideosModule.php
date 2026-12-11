@@ -185,7 +185,8 @@ class VideosModule extends CRUDModule implements
             ->setType('image')
             ->setOption('editor', true);
         $form->getField('file')
-            ->setType('file');
+            ->setType('file')
+            ->setOption('types', 'mp4');
         $form->getField('content')
             ->setType('richtext');
         $form->getField('hidden')

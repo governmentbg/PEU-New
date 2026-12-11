@@ -50,5 +50,7 @@
     "_locale.months.short.8": "Aug",
     "_locale.months.short.9": "Sep",
     "_locale.numbers.decimal": ".",
-    "_locale.numbers.thousands": " "
+    "_locale.numbers.thousands": " ",
+    "menu.back": "Back",
+    "menu.close": "Close"
 }

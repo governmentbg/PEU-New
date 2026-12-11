@@ -1,6 +1,6 @@
 # РД 20 35 15.07.2025
 
-This software was created to serve the state administration's need to quickly create websites. It consists of two major parts: site and admin.
+This is the source code of the Bulgarian Customs website. It consists of two major parts: site and admin.
 The site folder contains the source code of the front facing site, where as the admin folder contains the source code and database files for the administration panel.
 
 Installation

@@ -120,7 +120,7 @@ class Uploads
                 $extension = substr($name, (int)strrpos($name, '.') + 1);
                 $disposition = in_array(
                     strtolower($extension),
-                    ['txt','png','jpg','gif','jpeg','html','htm','mp3','mp4','svg']
+                    ['txt','png','jpg','gif','jpeg','html','htm','mp3','mp4','svg', 'pdf']
                 ) ? 'inline' : 'attachment';
                 $res = (new Response(200, null, [
                     'Last-Modified' => gmdate(

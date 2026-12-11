@@ -21,6 +21,7 @@ use vakata\database\schema\Entity;
  * @property ?string $videos
  * @property string $created
  * @property ?string $updated
+ * @property int $top
  * @property \vakata\collection\Collection<int,TagsEntity> $tags via news_tags
  * @property LanguagesEntity $languages
  * @property ?SitesEntity $sites

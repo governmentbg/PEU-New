@@ -1,3 +1,4 @@
+ALTER TABLE news ADD top int2 DEFAULT 0 NOT NULL;
 ALTER TABLE news DROP CONSTRAINT fk_news_image;
 ALTER TABLE news DROP CONSTRAINT news_galleries_fk;
 ALTER TABLE news DROP COLUMN image;

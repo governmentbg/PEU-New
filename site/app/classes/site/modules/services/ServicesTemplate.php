@@ -32,8 +32,29 @@ class ServicesTemplate
     ) {
         $views->addFolder('services', __DIR__ . '/views');
     }
-    public function get(): Response
+    public function get(Request $req): Response
     {
+        $params = [
+            'term' => $req->getQuery('term') && strlen(trim($req->getQuery('term'))) ?
+                trim($req->getQuery('term')) :
+                null
+        ];
+
+        $pagination = new Pagination(
+            max(1, $req->getQuery('p', 1, 'int')),
+            10,
+            $params,
+            $req->getUrl()->getRealPath(true)
+        );
+
+        [ 'count' => $count, 'items' => $items ] = $this->service->listing(
+            $this->params->getBool('type'),
+            $params,
+            $pagination->getCurrentPage(),
+            $pagination->getPerPage()
+        );
+        $pagination->setItemsCount($count);
+
         return new Response(
             200,
             $this->views->render(
@@ -41,7 +62,8 @@ class ServicesTemplate
                 [
                     'page'          => $this->page,
                     'widgets'       => $this->widgets,
-                    'services'      => $this->service->listing($this->params->getBool('type'))
+                    'services'      => $items,
+                    'pagination'    => $pagination
                 ]
             )
         );

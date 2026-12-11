@@ -67,7 +67,8 @@ class NewsModule extends BaseNewsModule implements PermissionsModuleInterface
             ->removeColumn('subtitle')
             ->removeColumn('videos')
             ->removeColumn('created')
-            ->removeColumn('updated');
+            ->removeColumn('updated')
+            ->removeColumn('top');
 
         foreach ($table->getRows() as $row) {
             $row->removeOperation('tags');
@@ -131,6 +132,8 @@ class NewsModule extends BaseNewsModule implements PermissionsModuleInterface
                 ]
             )
         );
+        $form->getField('top')
+            ->setType('checkbox');
         $form->addField(
             new Field(
                 'images',
@@ -161,7 +164,7 @@ class NewsModule extends BaseNewsModule implements PermissionsModuleInterface
 
         return $form
             ->setLayout([
-                [ 'lang', 'fordate' ],
+                [ 'lang', 'fordate', 'top' ],
                 [ 'title' ],
                 [ 'subtitle' ],
                 [ 'images' ],

@@ -107,6 +107,12 @@ class NewsTemplate
                     'news'          => $items,
                     'pagination'    => $pagination,
                     'hasImage'      => $this->params->getBool('image'),
+                    'top'           => $this->service->top(
+                        1,
+                        (int) $this->page->language()->lang(),
+                        $this->params->getArray('tags'),
+                        3
+                    ),
                     'captcha'       => Captcha::draw($code),
                     'hash'          => $this->subscriptions->hash($code),
                     'errors'        => $req->getQuery('error', null),

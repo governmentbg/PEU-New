@@ -45,6 +45,7 @@ use vakata\http\Request;
 use vakata\jwt\JWT;
 use vakata\views\Views;
 use site\Jobs;
+use site\modules\directorates\DirectoratesTemplate;
 use site\modules\documents\DocumentsTemplate;
 use site\modules\galleries\GalleriesWidget;
 use site\modules\news\NewsLinksWidget;
@@ -111,7 +112,8 @@ class App extends BaseApp
             'polls'         => PollsTemplate::class,
             'videos'        => VideosTemplate::class,
             'procurements'  => ProcurementsTemplate::class,
-            'documents'     => DocumentsTemplate::class
+            'documents'     => DocumentsTemplate::class,
+            'directorates'  => DirectoratesTemplate::class
         ];
 
         return $map[$name] ?? throw new RuntimeException('Unknown template ' . $name);

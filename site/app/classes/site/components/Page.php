@@ -61,6 +61,12 @@ class Page extends BasePage
 
         return isset($logo) ? (int) $logo : null;
     }
+    public function getLogoRight(): ?int
+    {
+        $logo = $this->getParam('logo_right');
+
+        return isset($logo) ? (int) $logo : null;
+    }
     public function getParam(string $key, ?string $group = 'base'): mixed
     {
         return $this->params[$group][$key][$this->language->lang()] ?? null;

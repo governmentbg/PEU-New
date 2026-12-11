@@ -9,6 +9,7 @@
  * @var \webpublic\components\Pagination $pagination
  * @var array<string,array<\webpublic\modules\WidgetInterface>> $widgets
  * @var \vakata\collection\Collection<int,\schema\NewsEntity> $news
+ * @var \vakata\collection\Collection<int,\schema\NewsEntity> $top
  * @var bool $hasImage
  * @var ?bool $success
  * @var ?array $errors
@@ -39,8 +40,36 @@ $this->layout(
     <?php endforeach ?>
     <div class="container">
         <?= $this->insert('site::breadcrumb', [ 'breadcrumb' => $page->breadcrumb(), 'title' => $page->title() ]) ?>
+        <?php if (count($top)) : ?>
+            <div class="row g-3">
+                <?php foreach ($top as $item) : ?>
+                    <div class="col-md-6 col-lg-4">
+                        <a class="news-card" href="<?= $this->e($url($page->url() . '/' . $item->getUrl())) ?>">
+                            <?php if ($hasImage) : ?>
+                                <div class="news-card__thumb">
+                                    <?php if ($image = $item->getImage()) : ?>
+                                        <div class="news-card__thumb--blur">
+                                            <img src="<?= $this->e($url($upload($image->id(), [ 'w' => 420 ]))) ?>"
+                                                alt="<?= $this->e($item->getTitle()) ?>">
+                                        </div>
+                                        <img src="<?= $this->e($url($upload($image->id(), [ 'w' => 420 ]))) ?>"
+                                            alt="<?= $this->e($item->getTitle()) ?>">
+                                    <?php endif ?>
+                                </div>
+                            <?php endif ?>
+                            <div class="news-card__data">
+                                <h3 class="news-card__title"><?= $this->e($item->getTitle()) ?></h3>
+                                <p class="news-card__meta">
+                                    <span><?= $this->e($intl->date('short', $item->getDate())) ?></span>
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                <?php endforeach ?>
+                <hr class="mt-5">
+            </div>
+        <?php endif ?>
         <?= $this->insert('site::filters', [ 'action' => $page->url(), 'params' => $pagination->getParams() ]) ?>
-
         <?php if (count($news)) : ?>
             <div class="row g-3">
                 <?php if ($hasImage) : ?>

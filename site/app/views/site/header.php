@@ -36,8 +36,8 @@ $subtitle = $page->getParam('subtitle');
 <?php endif ?>
 <header>
     <div class="container">
-        <div class="row">
-            <div class="col-auto">
+        <div class="row g-0 g-md-3">
+            <div class="col-8 col-md-auto">
                 <a href="<?= $this->e($url($homepage->url())) ?>" class="brand">
                     <div class="brand__image">
                         <?php if ($page->getLogo()) : ?>
@@ -54,6 +54,16 @@ $subtitle = $page->getParam('subtitle');
                         <?php endif ?>
                     </div>
                 </a>
+            </div>
+            <div class="col-4 col-md-auto toggle-vissibillity">
+                <div class="header-info-area">
+                    <div class="brand-2nd">
+                        <?php if ($page->getLogoRight()) : ?>
+                            <img src="<?= $this->e($url($upload($page->getLogoRight()))) ?>"
+                                alt="" aria-hidden="true">
+                        <?php endif ?>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

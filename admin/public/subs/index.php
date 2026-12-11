@@ -20,6 +20,21 @@ $app = App::init();
                 $temp = explode(' ', trim($request->getHeaderLine('Authorization')), 2);
                 $config = $app->config();
 
+                // try {
+                //     $token = JWT::fromString($temp[1] ?? '', $config->getString('MAIL_API_ENCRYPTION_KEY'));
+                // } catch (\Throwable $e) {
+                //     throw new \Exception('Invalid auth token', 401);
+                // }
+                // if (
+                //     !$token->isSigned() ||
+                //     !$token->verify($config->getString('MAIL_API_SIGNATURE_KEY'), 'HS256')
+                // ) {
+                //     throw new \Exception('Invalid auth token', 401);
+                // }
+                // if ($token->getClaim('host') !== 'utils') {
+                //     throw new \Exception('Invalid host name', 400);
+                // }
+
                 if ($request->getMethod() === 'GET') {
                     if (!$request->getQuery('date') || !($date = strtotime($request->getQuery('date')))) {
                         throw new \Exception('Missing param', 400);

@@ -30,6 +30,7 @@ class ConfigService
         return [
             'base' => [
                 'logo'              => 'image',
+                'logo_right'        => 'image',
                 'title'             => 'text',
                 'subtitle'          => 'text',
                 'address'           => 'text',

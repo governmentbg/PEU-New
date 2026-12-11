@@ -24,17 +24,32 @@ class ServicesService
         return $this->db->tableMapped('services');
     }
     /**
-     * @return Collection<int|string,array<ServicesEntity>>
+     * @return array{count:int,items:Collection<int,ServicesEntity>}
      */
-    public function listing(bool $digital): Collection
+    public function listing(
+        bool $digital,
+        array $params = [],
+        int $page = 1,
+        int $perpage = 10
+    ): array
     {
-        $repo = $this->repository();
+        $repo = $this->repository()
+            ->paginate(max(1, $page), $perpage)
+            ->order('service ASC');
 
         if ($digital) {
             $repo->filter('digital', 1);
         }
 
-        return $repo->collection()
-            ->groupBy('subsection');
+        if (isset($params['term'])) {
+            $repo->where(
+                'services.tsindex @@ websearch_to_tsquery(?, ?)',
+                [ 'bulgarian', $params['term'] ]);
+        }
+
+        return [
+            'count' => $repo->count(),
+            'items' => $repo->collection([ 'iisda', 'name', 'description', 'updated', 'url' ])
+        ];
     }
 }
