@@ -86,10 +86,10 @@ class PollsTemplate
                 trim($request->getQuery('term')) :
                 null,
             'start' => $request->getQuery('start') && strtotime($request->getQuery('start')) !== false ?
-                date('Y-m-d', strtotime($request->getQuery('start'))) :
+                date('Y-m-d', strtotime($request->getQuery('start')) ?: 0) :
                 null,
             'end'   => $request->getQuery('end') && strtotime($request->getQuery('end')) !== false ?
-                date('Y-m-d', strtotime($request->getQuery('end'))) :
+                date('Y-m-d', strtotime($request->getQuery('end')) ?: 0) :
                 null
         ];
 
@@ -188,7 +188,8 @@ class PollsTemplate
                                 'hash'  => $this->service->hash($code),
                                 'image' => Captcha::draw($code)
                             ]
-                        ]) ?: '')
+                        ]) ?: ''
+                    )
                         ->setContentTypeByExtension('json');
                 } else {
                     $response->withHeader('Location', $url->get($this->page->url(), [ 'success' => 1 ]));

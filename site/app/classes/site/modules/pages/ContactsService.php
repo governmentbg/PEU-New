@@ -18,8 +18,7 @@ class ContactsService
         protected SenderInterface $sender,
         protected CacheInterface $cache,
         protected Config $config
-    )
-    {
+    ) {
     }
     protected function hashCode(string $code): string
     {
@@ -62,7 +61,6 @@ class ContactsService
                 throw new ValidationException();
             }
             $this->cache->set('contacts_' . $hash->getClaim('hash'), 1, time() + 15 * 60);
-
         } catch (\Throwable $e) {
             throw new ValidationException('forms.captcha.invalid');
         }

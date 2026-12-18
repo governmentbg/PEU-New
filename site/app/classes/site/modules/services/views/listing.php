@@ -40,12 +40,14 @@ $this->layout(
                             <div class="accordion-item">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#collapse-<?= $this->e((string) $index); ?>" aria-expanded="false"
+                                        data-bs-target="#collapse-<?= $this->e((string) $index); ?>" 
+                                        aria-expanded="false"
                                         aria-controls="collapse-<?= $this->e((string) $index); ?>">
                                        <?= $this->e($section) ?>
                                     </button>
                                 </h2>
-                                <div id="collapse-<?= $this->e((string) $index++); ?>" class="accordion-collapse collapse"
+                                <div id="collapse-<?= $this->e((string) $index++); ?>" 
+                                    class="accordion-collapse collapse"
                                     data-bs-parent="#accordionWidget">
                                     <div class="accordion-body">
                                         <ul class="services-list">
@@ -97,8 +99,9 @@ $this->layout(
 <?= $this->insert(
     'site::footer',
     [
-        'bottomMenu' => $page->site()->getMenuByName($page->language()->lang(), 'menu_bottom'),
-        'footerMenu' => $page->site()->getMenuByName($page->language()->lang(), 'footer'),
-        'page'       => $page
+        'bottomMenu'    => $page->site()->getMenuByName($page->language()->lang(), 'menu_bottom'),
+        'footerMenuTop' => $page->site()->getMenuByName($page->language()->lang(), 'footer_menu_top'),
+        'footerMenu'    => $page->site()->getMenuByName($page->language()->lang(), 'footer'),
+        'page'          => $page
     ]
 ) ?>

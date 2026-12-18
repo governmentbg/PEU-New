@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace webpublic\components;
 
 use Iterator;
+use vakata\http\Uri;
 
 /**
  * @implements Iterator<int,int>
@@ -163,5 +164,24 @@ class Pagination implements Iterator
     public function getLast(): int
     {
         return $this->count;
+    }
+
+    public function json(Uri $turl) : array
+    {
+        return [
+            "total"     => $this->getCount(),
+            "current"   => $this->getCurrentPage(),
+            "prev"      => $this->hasPrev() ? $this->getUrl($turl, $this->getPrev()) : "", 
+            "next"      => $this->hasNext() ? $this->getUrl($turl, $this->getNext()) : "", 
+        ];   
+    }
+
+    private function getUrl(Uri $url, int $page) 
+    {
+        return $url->linkTo(
+            ltrim($this->getPath(), '/'), 
+            array_merge($this->getParams(), [ 'p' => $page ]), 
+            true
+        );
     }
 }

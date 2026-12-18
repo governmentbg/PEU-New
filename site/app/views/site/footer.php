@@ -6,8 +6,9 @@
  * @var callable $asset
  * @var ?\webpublic\components\Menu $bottomMenu
  * @var ?\webpublic\components\Menu $footerMenu
+ * @var ?\webpublic\components\Menu $footerMenuTop
  * @var string $title
- * @var ?\site\components\Page $page
+ * @var \site\components\Page $page
  */
 ?>
 <footer class="footer">
@@ -23,11 +24,14 @@
                             <p><?= $this->e($page->getParam('address')) ?></p>
                         <?php endif ?>
                         <?php if ($page->getParam('phone')) : ?>
+                            <?php $phones = preg_split('#;#', $page->getParam('phone')) ?: []; ?>
                             <p>
                                 <?= $this->e($intl('site.phone.text')) ?>
-                                <a href="tel:<?= $this->e($page->getParam('phone')) ?>">
-                                    <?= $this->e($page->getParam('phone')) ?>
+                                <?php foreach ($phones as $phone) : ?>
+                                <a href="tel:<?= $this->e(trim($phone)) ?>">
+                                    <?= $this->e($phone) ?>
                                 </a>
+                                <?php endforeach; ?>
                             </p>
                         <?php endif ?>
                         <?php if ($page->getParam('mail')) : ?>
@@ -40,10 +44,34 @@
                         <?php endif; ?>
                         <?php if ($page->getParam('coordinates')) : ?>
                             <p>
-                                <?= $this->e($intl('site.coordinates')) ?>
                                 <?= $this->e($page->getParam('coordinates')) ?>
                             </p>
                         <?php endif ?>
+
+                        <div class="footer-social">
+                            <nav aria-label="social netwoorsk">
+                                <ul class="social-list">
+                                    <li>
+                                        <a href="<?= $this->e($intl('socials.facebook_url')) ?>" 
+                                            class="social-link social-link--facebook">
+                                            <span class="visually-hidden">facebook</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="<?= $this->e($intl('socials.linkedin_url')) ?>"
+                                            class="social-link social-link--lin">
+                                            <span class="visually-hidden">linkedin</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="<?= $this->e($intl('socials.youtube_url')) ?>" 
+                                            class="social-link social-link--yt">
+                                            <span class="visually-hidden">youtube</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
                     </div>
                 </div>
                 <div class="footer-col col-md-4">
@@ -51,7 +79,7 @@
                         <ul class="footer-list">
                             <?php foreach ($bottomMenu as $item) : ?>
                                 <li>
-                                    <a href="<?= $this->e($url($item->url())) ?>" target="_blank" rel="noreferrer">
+                                    <a href="<?= $this->e($url($item->url())) ?>" target="_blank" rel="norefferer">
                                         <?= $this->e($item->text()) ?>
                                     </a>
                                 </li>
@@ -69,6 +97,28 @@
                 <?php endif ?>
             </div>
             <hr>
+            <?php if (isset($footerMenuTop)) : ?>
+                <?php
+                    $chunkSize = ceil((int)$footerMenuTop->count() / 3);
+                    $menus = array_chunk($footerMenuTop->toArray(), $chunkSize);
+                ?>
+            <div class="row g-3">
+                <?php foreach ($menus as $m) : ?>
+                      <div class="col-md-6 col-lg-4">
+                        <ul class="u-list">
+                        <?php foreach ($m as $item) : ?>
+                        <li>
+                            <a href="<?= $this->e($url($item['url'])) ?>" class="my-0">
+                                <?= $this->e($item['text']) ?>
+                            </a>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <hr>
+            <?php endif; ?>
         </div>
     </div>
     <div class="container-fluid">
@@ -83,7 +133,7 @@
                 </div>
             <?php endif ?>
             <p class="credentials mt-3 mb-0">
-                © <?= $this->e(date('Y') . ' ' . ($page->getParam('title') ?? '') .'. ' . $intl('site.copyright')) ?>
+                © <?= $this->e(date('Y') . ' ' . ($page->getParam('title') ?? '') . '. ' . $intl('site.copyright')) ?>
             </p>
         </div>
     </div>

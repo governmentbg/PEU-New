@@ -14,7 +14,6 @@ use webpublic\modules\WidgetInterface;
 class GalleriesWidget implements WidgetInterface
 {
     /**
-     * @param NewsService $news
      * @param Views $views
      * @param Page $page
      * @param array<string,mixed> $params
@@ -43,7 +42,7 @@ class GalleriesWidget implements WidgetInterface
                                 return null;
                             }
                         },
-                        explode(',', $params->getNonEmptyString('images'))
+                        explode(',', $params->getNonEmptyString('images') ?? "")
                     )
                 ),
                 'title'     => $params->getNonEmptyString('title'),

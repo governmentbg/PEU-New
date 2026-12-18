@@ -28,13 +28,13 @@
             popups: popUps,
             actions: {
                 clickDay(event, self) {
-                    window.location = location + '?start=' + calendar.selectedDates[0] +
-                        '&end=' + calendar.selectedDates[0];
-                },
+                    window.location = location + '?start=' + calendar.selectedDates[0] + '&end=' + calendar.selectedDates[0];
+                }
             }
         };
         const calendar = new VanillaCalendar(item, options);
         calendar.init();
+
         const arrowPrev = calendar.HTMLElement.querySelector('.vanilla-calendar-arrow_prev');
         if (arrowPrev) {
             arrowPrev.setAttribute('aria-label', 'prev');
@@ -43,5 +43,5 @@
         if (arrowNext) {
             arrowNext.setAttribute('aria-label', 'next');
         }
-    })
+    });
 })();

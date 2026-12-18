@@ -85,8 +85,7 @@ class NewsService
         bool $image = true,
         int $page = 1,
         int $perpage = 10
-    ): array
-    {
+    ): array {
         $repo = $this->repository($lang)
             ->limit($perpage, (max(1, $page) - 1) * $perpage, true)
             ->sort('fordate', true);
@@ -103,7 +102,8 @@ class NewsService
         if (isset($params['term'])) {
             $repo->where(
                 'news.tsindex @@ websearch_to_tsquery(?, ?)',
-                [ ($lang === 1 ? 'bulgarian' : 'english'), $params['term'] ]);
+                [ ($lang === 1 ? 'bulgarian' : 'english'), $params['term'] ]
+            );
         }
 
         if ($image) {
@@ -137,6 +137,7 @@ class NewsService
                 break;
             case 2:
                 $columns = [ 'title', 'fordate' ];
+                break;
             case 3:
                 $columns = [ 'title' ];
                 break;

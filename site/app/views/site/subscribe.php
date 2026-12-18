@@ -4,7 +4,7 @@
  * @var \vakata\intl\Intl $intl
  * @var \vakata\http\Uri $url
  * @var \site\components\Page $page
- * @var ?string $success
+ * @var ?bool $success
  * @var ?array $errors
  * @var string $captcha
  * @var string $hash
@@ -12,11 +12,8 @@
  * @var string $subscribePath
  */
 ?>
-<p class="alert alert-success <?= $this->e($success === 'submit' ? '' : 'visually-hidden') ?>" id="operation-submit">
-    <?= $this->e($intl('subscription.success.submit')) ?>
-</p>
-<p class="alert alert-success <?= $this->e($success === 'check' ? '' : 'visually-hidden') ?>" id="operation-check">
-    <?= $this->e($intl('subscription.success.check')) ?>
+<p class="alert alert-success <?= $this->e($success ? '' : 'visually-hidden') ?>">
+    <?= $this->e($intl('subscription.success')) ?>
 </p>
 <div class="alert alert-danger <?= $this->e($errors ? '' : 'visually-hidden') ?>">
     <?php if ($errors) : ?>
@@ -24,12 +21,8 @@
     <?php endif ?>
 </div>
 <form id="subscription-form" method="POST" action="<?= $this->e($url($subscribePath)) ?>">
-    <input type="hidden" name="page" value="<?= $this->e($page->id()) ?>" />
-    <input type="hidden" name="lang" value="<?= $this->e($page->language()->lang()) ?>" />
-    <div class="form-control">
-        <h2><?= $this->e($intl('subscription.title')) ?> <?= $this->e($page->title()) ?></h2>
-        <p><?= $this->e($intl('subscription.text')) ?></p>
-    </div>
+    <input type="hidden" name="page" value="<?= $this->e((string)$page->id()) ?>" />
+    <input type="hidden" name="lang" value="<?= $this->e((string)$page->language()->lang()) ?>" />
     <div class="row">
         <div class="col-lg-6">
             <div class="form-control mb-3">
@@ -43,42 +36,28 @@
         <div class="col-lg-6">
             <div class="form-control mb-3">
                 <img class="captcha" id="captcha-image" src="data:image/png;base64,<?= $this->e($captcha); ?>" />
-                <input name="captcha" required="required" class="mt-3"
+                <input name="captcha" required="required"
                     placeholder="<?= $this->e($intl('captcha.placeholder')); ?>"/>
                 <input type="hidden" value="<?= $this->e($hash) ?>" name="hash" />
-                <input type="hidden" value="submit" name="operation" />
             </div>
         </div>
     </div>
     <div class="row">
-        <div class="col-lg-3">
+        <div class="col-auto ms-auto">
             <div class="form-control mb-3">
-                <button class="u-btn u-btn--s" id="subscription-submit" type="submit">
-                    <?= $this->e($intl('subscriptions.form.submit')) ?>
-                </button>
-            </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="form-control mb-3 text-end">
-                <button class="u-btn u-btn--s" id="subscription-check" type="submit">
-                    <?= $this->e($intl('subscriptions.form.check')) ?>
+                <button class="u-btn u-btn--s" type="submit">
+                    <?= $this->e($intl('contacts.form.submit')) ?>
                 </button>
             </div>
         </div>
     </div>
     <script nonce="<?= $this->e($cspNonce) ?>">
-        const form = document.getElementById('subscription-form');
-        const operation = document.querySelector('input[name="operation"]')
-        form
+        document.getElementById('subscription-form')
             .addEventListener('submit', async function (e) {
                 e.preventDefault();
                 const errorsDiv = document.querySelector('div.alert-danger');
-                const successDiv = document.getElementById('operation-' + operation.value);
-                const successDivs = document.querySelectorAll('p.alert-success');
+                const successDiv = document.querySelector('p.alert-success');
                 errorsDiv.classList.add('visually-hidden');
-                [...successDivs].map(function (item) {
-                    item.classList.add('visually-hidden');
-                });
 
                 const values = new FormData(e.target);
                 try {
@@ -108,18 +87,6 @@
                         e.target.add('visually-hidden');
                     }
                 } catch (error) {}
-            });
-        document.getElementById('subscription-check')
-            .addEventListener('click', function (e) {
-                e.preventDefault();
-                operation.value = 'check';
-                form.requestSubmit();
-            });
-        document.getElementById('subscription-submit')
-            .addEventListener('click', function (e) {
-                e.preventDefault();
-                operation.value = 'submit';
-                form.requestSubmit();
             });
     </script>
 </form>

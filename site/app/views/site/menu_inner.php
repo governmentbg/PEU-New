@@ -11,11 +11,12 @@
         <?= $this->e($menu->text()) ?>
     </a>
     <button class="sub-nav__toggler toggler-btn" aria-expanded="false"
+        title="<?= $this->e($intl("header.menu.next")) ?>"
         aria-label="<?= $this->e($menu->text()) ?>"></button>
 </div>
 <div class="sub-nav">
-    <button class="back-btn" aria-expanded="false" aria-label="<?= $this->e($intl('menu.back')) ?>">
-        <?= $this->e($intl('menu.back')) ?>
+    <button class="back-btn" aria-expanded="false" aria-label="<?= $this->e($menu->text()) ?>">
+        <?= $this->e($menu->text()) ?>
     </button>
     <ul class="sub-nav__list">
         <?php foreach ($menu->children() as $item) : ?>

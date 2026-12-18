@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace site\helpers;
 
 use vakata\random\Generator;
+
 class Captcha
 {
     public static function generateCode(): string
@@ -14,7 +15,7 @@ class Captcha
     public static function draw(string $code): string
     {
         $image = new \Imagick();
-        $image->newImage(600, 100, new \ImagickPixel('#f2edeb'));
+        $image->newImage(420, 70, new \ImagickPixel('#f2edeb'));
         // $image->borderImage('black', 1, 1);
         $draw = new \ImagickDraw();
         $draw->setFillColor('black');
@@ -30,7 +31,7 @@ class Captcha
             $draw->setStrokeWidth(1);
             $draw->setStrokeColor('black');
             $draw->setFillColor('black');
-            $startX = rand(0, $start + 50);
+            $startX = rand(0, (int)($start + 50));
             $endX = 420 - $startX;
             $draw->line($startX, rand(20, 50), $endX, rand(20, 50));
             $image->drawImage($draw);

@@ -31,4 +31,6 @@
             <?php endif ?>
         </div>
     <?php endforeach ?>
+    <script nonce="<?= $this->e($cspNonce) ?>" src="<?= $this->e($asset('assets/scripts/video.min.js')) ?>"></script>
+    <script nonce="<?= $this->e($cspNonce) ?>" src="<?= $this->e($asset('assets/scripts/youtube.js')) ?>"></script>
 <?php endif ?>

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace site\modules\pages;
 
 use vakata\views\Views;
-use webpublic\components\ParamsContainer;
 use webpublic\modules\WidgetInterface;
 
 class LinksIconsWidget implements WidgetInterface
@@ -35,7 +34,7 @@ class LinksIconsWidget implements WidgetInterface
         }
 
         return $this->views->render(
-            'pages::linksiconswidget',
+            'pages::links_icons_widget',
             [
                 'links' => array_values(
                     array_filter(

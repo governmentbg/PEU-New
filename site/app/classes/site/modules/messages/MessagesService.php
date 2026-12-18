@@ -45,8 +45,7 @@ class MessagesService
         array $params = [],
         int $page = 1,
         int $perpage = 10
-    ): array
-    {
+    ): array {
         $repo = $this->repository($lang)
             ->paginate(max(1, $page), $perpage)
             ->order('fordate DESC, message DESC');
@@ -60,7 +59,8 @@ class MessagesService
         if (isset($params['term'])) {
             $repo->where(
                 'messages.tsindex @@ websearch_to_tsquery(?, ?)',
-                [ ($lang === 1 ? 'bulgarian' : 'english'), $params['term'] ]);
+                [ ($lang === 1 ? 'bulgarian' : 'english'), $params['term'] ]
+            );
         }
 
         return [

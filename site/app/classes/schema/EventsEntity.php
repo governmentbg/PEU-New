@@ -95,7 +95,7 @@ class EventsEntity extends Entity
     {
         return Collection::from($this->event_files)
             ->map(function (EventFilesEntity $item): ?File {
-                return $item->uploads?->file();
+                return $item->uploads->file();
             })
             ->compact()
             ->toArray();

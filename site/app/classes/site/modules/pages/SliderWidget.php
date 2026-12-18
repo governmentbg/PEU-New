@@ -25,7 +25,7 @@ class SliderWidget implements WidgetInterface
     public function render(): string
     {
         return $this->views->render(
-            'pages::sliderwidget',
+            'pages::slider_widget',
             [
                 'items'     => array_filter(
                     array_map(

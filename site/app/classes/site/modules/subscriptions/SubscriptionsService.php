@@ -28,9 +28,8 @@ class SubscriptionsService
         protected SenderInterface $sender,
         protected Uri $url,
         protected Views $views
-    )
-    {
-        $this->views->addFolder('subscriptions', __DIR__ . '/views/mails');
+    ) {
+        $this->views->addFolder('messages', __DIR__ . '/views/mails');
     }
     public function confirm(JWT $token): void
     {
@@ -135,7 +134,10 @@ class SubscriptionsService
     }
     public function getSubscriptions(int $subscriber, Site $site): Collection
     {
-        /** @var Collection<int,SubscriptionsEntity> */
+        /**
+         * @var Collection<int,SubscriptionsEntity> $data
+         * @phpstan-ignore-next-line return.type
+         */
         $data = $this->db->tableMapped('subscriptions')
             ->filter('subscriber', $subscriber)
             ->where('confirmed IS NOT NULL')
@@ -168,7 +170,7 @@ class SubscriptionsService
             ->sign($this->config->getString('SIGNATUREKEY'))
             ->toString();
     }
-    public function checkCaptcha(array $data, string $key): void
+    public function subscribe(array $data, Page $page): void
     {
         try {
             if (
@@ -188,22 +190,17 @@ class SubscriptionsService
             ) {
                 throw new ValidationException();
             }
-            if ($this->cache->get($key . '_' . $hash->getClaim('hash'))) {
+            if ($this->cache->get($page->template()->id() . '_' . $page->id() . '_' . $hash->getClaim('hash'))) {
                 throw new ValidationException();
             }
             $this->cache->set(
-                $key . '_' . $hash->getClaim('hash'),
+                $page->template()->id() . '_' . $page->id() . '_' . $hash->getClaim('hash'),
                 1,
                 time() + 15 * 60
             );
-
         } catch (\Throwable $e) {
             throw new ValidationException('forms.captcha.invalid');
         }
-    }
-    public function subscribe(array $data, Page $page): void
-    {
-        $this->checkCaptcha($data, $page->template()->id() . '_' . $page->id());
         $validator = (new Validator())
             ->required('mail', 'subscription.errors.mail.missing')
                 ->mail('subscription.errors.mail.invalid');
@@ -291,7 +288,31 @@ class SubscriptionsService
     }
     public function saveSubscriptions(int $subscriber, array $data): void
     {
-        $this->checkCaptcha($data, 'subscriptions');
+        try {
+            if (
+                !isset($data['hash']) ||
+                !strlen(trim($data['hash'])) ||
+                !isset($data['captcha']) ||
+                !strlen(trim($data['captcha']))
+            ) {
+                throw new ValidationException();
+            }
+            $hash = JWT::fromString($data['hash']);
+
+            if (
+                !$hash->isValid() ||
+                !$hash->verify($this->config->getString('SIGNATUREKEY')) ||
+                $hash->getClaim('hash') !== $this->hashCode($data['captcha'])
+            ) {
+                throw new ValidationException();
+            }
+            if ($this->cache->get('subscriptions_' . $hash->getClaim('hash'))) {
+                throw new ValidationException();
+            }
+            $this->cache->set('subscriptions_' . $hash->getClaim('hash'), 1, time() + 15 * 60);
+        } catch (\Throwable $e) {
+            throw new ValidationException('forms.captcha.invalid');
+        }
 
         try {
             $this->db->begin();
@@ -314,12 +335,12 @@ class SubscriptionsService
 
             if (count($unsub)) {
                 $this->db->table('subscriptions')
-                    ->filter('subscription', $unsub)
+                    ->filter('subscriber', $unsub)
                     ->update([ 'unsubscribed' => date('Y-m-d H:i:s') ]);
             }
             if (count($sub)) {
                 $this->db->table('subscriptions')
-                    ->filter('subscription', $sub)
+                    ->filter('subscriber', $sub)
                     ->update([ 'unsubscribed' => null ]);
             }
 
@@ -329,53 +350,5 @@ class SubscriptionsService
 
             throw $e;
         }
-    }
-    public function check(array $data, Page $page): void
-    {
-        $this->checkCaptcha($data, $page->template()->id() . '_' . $page->id());
-        $validator = (new Validator())
-            ->required('mail', 'subscription.errors.mail.missing')
-                ->mail('subscription.errors.mail.invalid');
-
-        $errors = $validator->run($data);
-
-        if (count($errors)) {
-            throw (new ValidationException())
-                ->setErrors(
-                    array_map(
-                        function (array $item): string {
-                            return $item['message'];
-                        },
-                        $errors
-                    )
-                );
-        }
-        $subscriber = $this->db->one('SELECT subscriber FROM subscribers WHERE mail = ?', [ strtolower($data['mail']) ]);
-        $domain = $this->url->getHost();
-
-        if ($subscriber) {
-            $token = (new JWT())
-                ->setClaim('subscriber', $subscriber)
-                ->setClaim('host', $this->url->getHost())
-                ->setClaim('type', 'subscriptions')
-                ->sign($this->config->getString('SIGNATUREKEY'))
-                ->toString($this->config->getString('ENCRYPTIONKEY'));
-        }
-
-        $mail = (new Mail(
-            $this->config->getString('MAIL_FROM'),
-            'Проверка на абонаменти за сайт ' . $domain,
-            $this->views->render(
-                'subscriptions::subscriptions',
-                [
-                    'domain'            => $domain,
-                    'subscriptionUrl'   => $this->config->getString('SUBSCRIPTIONS_URL'),
-                    'token'             => $token ?? null
-                ]
-            )
-        ))
-        ->setTo($data['mail']);
-
-        $this->sender->send($mail);
     }
 }

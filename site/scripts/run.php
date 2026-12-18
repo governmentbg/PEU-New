@@ -3,7 +3,6 @@
 
 declare(strict_types=1);
 
-use vakata\random\Generator;
 use site\App;
 use site\Jobs;
 
@@ -20,6 +19,8 @@ if (!$env) {
     echo 'Invalid env';
     exit(1);
 }
+
+$_SERVER['SERVER_NAME'] = $argv[1] . '.egov.bg';
 
 require_once __DIR__ . '/../vendor/autoload.php';
 

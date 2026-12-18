@@ -3400,6 +3400,194 @@ body:has(.notice.d-none) {
   gap: 8px;
 }
 
+.document-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+.document-list li:not(:last-child) {
+  margin-bottom: 16px;
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 4px;
+  padding-left: calc(16px + 2rem);
+  color: var(--blacks-black-500, #304166);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  background-image: url(../images/svg/document.svg);
+  background-repeat: no-repeat;
+  background-size: 2rem;
+  background-position: left 8px top 8px;
+}
+.document span {
+  display: block;
+  color: var(--light-primaries-light-blue-900, #006EB5);
+  font-size: 0.875rem;
+  line-height: 1.42;
+}
+
+.multiselect {
+  position: relative;
+}
+.multiselect__toggle {
+  width: 100%;
+  justify-content: space-between;
+  color: #304166;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  background-color: white;
+  border: 1px solid #BFC4D0;
+}
+.multiselect__toggle span[aria-hidden] {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  background-image: url(../images/svg/chevron-down-dark.svg);
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.multiselect__toggle:hover, .multiselect__toggle:focus {
+  color: white;
+  background-color: #1f3765;
+  box-shadow: none;
+}
+.multiselect__toggle[aria-expanded=false]:hover span[aria-hidden], .multiselect__toggle[aria-expanded=false]:focus span[aria-hidden] {
+  filter: invert(1);
+}
+.multiselect__toggle[aria-expanded=true] {
+  color: #1f3765;
+  background-color: white;
+  border: 1px solid #596785;
+}
+.multiselect__toggle[aria-expanded=true] span[aria-hidden] {
+  transform: rotate(180deg);
+}
+.multiselect__counter {
+  position: absolute;
+  bottom: 0.35rem;
+  right: 3rem;
+  color: white;
+  background-color: #1f3765;
+  z-index: 1;
+}
+.multiselect__counter #multiselectCount {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+}
+.multiselect__clear {
+  display: inline-block;
+  aspect-ratio: 1/1;
+  font-size: 1rem;
+  padding: 0.125rem 0.5rem;
+  background-color: #1f3765;
+}
+.multiselect__menu {
+  display: none;
+  position: absolute;
+  padding: 32px;
+  background-color: white;
+  border: 1px solid #596785;
+  border-top: 2px solid #1f3765;
+  box-shadow: 0 20px 25px -5px rgba(31, 55, 101, 0.1), 0 10px 10px -5px rgba(31, 55, 101, 0.04);
+  z-index: 1;
+}
+.multiselect__menu .form-check {
+  height: 100%;
+  padding: 8px;
+  border-bottom: 1px solid #EAECF0;
+}
+.multiselect__menu .form-check:has(input:checked) {
+  background-color: #EAECF0;
+}
+.multiselect__menu .form-check:has(input:checked) .form-check-label {
+  font-weight: 700;
+}
+.multiselect__menu .form-check-input {
+  margin-left: 0;
+  margin-top: 0;
+  border-color: #A0A8B9;
+  border-radius: 0px;
+}
+.multiselect__menu .form-check-label {
+  color: var(--color-blacks-500, #304166);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.multiselect:has(.multiselect__toggle[aria-expanded=true]) .multiselect__menu {
+  display: block;
+  z-index: 2;
+}
+
+body:has(.multiselect):has(.news-card) .main-nav {
+  margin-bottom: 0;
+}
+
+.toggle-content {
+  position: relative;
+}
+.toggle-content .section-title {
+  width: calc(100% - 7.7rem - 2rem);
+}
+.toggle-content__btn {
+  top: -16px;
+  right: 0;
+  color: #304166;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  background-color: transparent;
+}
+.toggle-content__btn:before {
+  content: "";
+  width: 1.5rem;
+  height: 1.5rem;
+  background-image: url(../images/svg/arrow-circle-down-blue.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.toggle-content__btn:hover, .toggle-content__btn:focus {
+  background-color: #dde5f3;
+}
+.toggle-content__btn[aria-expanded=true]:before {
+  transform: rotate(180deg);
+}
+.toggle-content:has(.toggle-content__btn[aria-expanded=false]) .toggle-content__container {
+  display: none;
+}
+@media screen and (min-width: 62em) {
+  .toggle-content__btn {
+    padding: 8px 16px;
+    position: absolute;
+    top: -8px;
+  }
+}
+@media screen and (max-width: 61.9em) {
+  .toggle-content__btn {
+    margin-top: 24px;
+    padding: 8px 8px 8px 0;
+  }
+}
+
+.document-block {
+  padding-bottom: 16px;
+  border-top: 1px solid #dde5f3;
+}
+.document-block__title {
+  margin-top: 16px;
+  font-size: 1.25rem;
+}
+.document-block__files .document {
+  background-size: 1.5rem;
+}
+
 .breadcrumbs {
   list-style: none;
   padding-left: 0;

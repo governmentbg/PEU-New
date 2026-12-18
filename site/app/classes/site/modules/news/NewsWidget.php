@@ -37,10 +37,10 @@ class NewsWidget implements WidgetInterface
             'news::newswidget',
             [
                 'news'      => $this->news->top(
-                    $params->getInt('type', 1),
+                    $params->getInt('type', 1) ?? 1,
                     $this->page->language()->lang(),
                     $params->getArray('tags'),
-                    $params->getInt('count', 4)
+                    $params->getInt('count', 4) ?? 4
                 ),
                 'type'      => $params->getInt('type', 1),
                 'title'     => $params->getNonEmptyString('title'),

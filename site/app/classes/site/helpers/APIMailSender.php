@@ -19,7 +19,7 @@ class APIMailSender implements SenderInterface
             ->sign($sKey)
             ->toString($eKey);
     }
-    public function send(MailInterface $message)
+    public function send(MailInterface $message): void
     {
         try {
             file_get_contents(

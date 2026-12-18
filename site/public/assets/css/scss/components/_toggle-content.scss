@@ -1,0 +1,57 @@
+.toggle-content {
+    position: relative;
+
+    .section-title {
+        width: calc(100% - 7.7rem - 2rem);
+    }
+
+    &__btn {
+        top: -#{$spacing-2};
+        right: 0;
+        color: $black-500;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.4;
+        background-color: transparent;
+
+        &:before {
+            content: "";
+            width: 1.5rem;
+            height: 1.5rem;
+
+            background-image: url(../images/svg/arrow-circle-down-blue.svg);
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        &:hover,
+        &:focus {
+            background-color: $dark-blue-100;
+        }
+
+        &[aria-expanded="true"]:before {
+            transform: rotate(180deg);
+        }
+    }
+
+    &:has(.toggle-content__btn[aria-expanded="false"]) {
+        .toggle-content__container {
+            display: none;
+        }
+    }
+
+    @include respond-min(lg) {
+        &__btn {
+            padding: $spacing-1 $spacing-2;
+            position: absolute;
+            top: -#{$spacing-1};
+        }
+    }
+
+    @include respond-max(lg) {
+        &__btn {
+            margin-top: $spacing-3;
+            padding: $spacing-1 $spacing-1 $spacing-1 0;
+        }
+    }
+}

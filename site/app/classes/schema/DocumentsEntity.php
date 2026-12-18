@@ -25,12 +25,14 @@ use vakata\files\File;
  */
 class DocumentsEntity extends Entity
 {
-    /** @return array<int,File> */
+    /**
+     * @return array<int,File>
+     */
     public function getFiles(): array
     {
         return Collection::from($this->document_files)
             ->map(function (DocumentFilesEntity $item): ?File {
-                return $item->uploads?->file();
+                return $item->uploads->file();
             })
             ->compact()
             ->toArray();

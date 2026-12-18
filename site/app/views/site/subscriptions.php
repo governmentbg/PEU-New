@@ -57,13 +57,13 @@ $this->layout(
                             <div class="row">
                                 <div class="col-lg-6">
                                     <div class="form-control">
-                                        <input id="sub_<?= $this->e($item->subscription) ?>" type="checkbox"
-                                            name="subscription[<?= $this->e($item->subscription) ?>]"
+                                        <input id="sub_<?= $this->e((string)$item->subscription) ?>" type="checkbox"
+                                            name="subscription[<?= $this->e((string)$item->subscription) ?>]"
                                             <?php if ($item->isSubscribed()) : ?>
                                                 checked="checked"
                                             <?php endif ?>
                                             >
-                                        <label for="sub_<?= $this->e($item->subscription) ?>">
+                                        <label for="sub_<?= $this->e((string)$item->subscription) ?>">
                                             <?= $this->e($item->getPage()->title()) ?>
                                         </label>
                                     </div>
@@ -75,7 +75,7 @@ $this->layout(
                                 <div class="form-control mb-3">
                                     <img class="captcha" id="captcha-image"
                                         src="data:image/png;base64,<?= $this->e($captcha); ?>" />
-                                    <input name="captcha" required="required" class="mt-3"
+                                    <input name="captcha" required="required"
                                         placeholder="<?= $this->e($intl('captcha.placeholder')); ?>"/>
                                     <input type="hidden" value="<?= $this->e($hash) ?>" name="hash" />
                                 </div>
@@ -85,7 +85,7 @@ $this->layout(
                             <div class="col-3">
                                 <div class="form-control mb-3">
                                     <button class="u-btn u-btn--s" type="submit">
-                                        <?= $this->e($intl('subscriptions.form.save')) ?>
+                                        <?= $this->e($intl('contacts.form.submit')) ?>
                                     </button>
                                 </div>
                             </div>

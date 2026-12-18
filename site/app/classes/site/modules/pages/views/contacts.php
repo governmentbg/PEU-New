@@ -128,9 +128,9 @@ $this->layout(
                     </div>
                     <div class="col-lg-6">
                         <div class="form-control mb-3">
-                            <img class="captcha" id="captcha-image"
+                            <img class="captcha" id="captcha-image" 
                                 src="data:image/png;base64,<?= $this->e($captcha); ?>" />
-                            <input name="captcha" required="required" class="mt-3"
+                            <input name="captcha" required="required"
                                 placeholder="<?= $this->e($intl('captcha.placeholder')); ?>"/>
                             <input type="hidden" value="<?= $this->e($hash) ?>" name="hash" />
                         </div>
@@ -194,8 +194,9 @@ $this->layout(
 <?= $this->insert(
     'site::footer',
     [
-        'bottomMenu' => $page->site()->getMenuByName($page->language()->lang(), 'menu_bottom'),
-        'footerMenu' => $page->site()->getMenuByName($page->language()->lang(), 'footer'),
-        'page'       => $page
+        'bottomMenu'    => $page->site()->getMenuByName($page->language()->lang(), 'menu_bottom'),
+        'footerMenuTop' => $page->site()->getMenuByName($page->language()->lang(), 'footer_menu_top'),
+        'footerMenu'    => $page->site()->getMenuByName($page->language()->lang(), 'footer'),
+        'page'          => $page
     ]
 ) ?>

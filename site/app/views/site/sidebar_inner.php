@@ -8,7 +8,9 @@
  */
 ?>
 <?php $expanded = $expanded ?? false; ?>
-<button class="sidebar__toggle" aria-expanded="<?= $this->e($expanded ? 'true' : 'false') ?>" aria-label="Разшири / затвори подменю"></button>
+<button class="sidebar__toggle" aria-expanded="<?= $this->e($expanded ? 'true' : 'false') ?>" 
+    aria-label="Разшири / затвори подменю">
+</button>
 <ul>
     <?php foreach ($menu as $item) : ?>
         <li>

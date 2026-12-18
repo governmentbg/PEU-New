@@ -64,7 +64,7 @@ class ProcurementsEntity extends Entity
     {
         return Collection::from($this->procurement_files)
             ->map(function (ProcurementFilesEntity $item): ?File {
-                return $item->uploads?->file();
+                return $item->uploads->file();
             })
             ->compact()
             ->toArray();
@@ -80,5 +80,5 @@ class ProcurementsEntity extends Entity
         return $temp !== false ?
             $temp :
             null;
-    } 
+    }
 }

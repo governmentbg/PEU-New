@@ -26,7 +26,8 @@
                                             <div class="col-3">
                                                 <div class="weather-card__icon">
                                                     <img
-                                                        src="<?= $this->e($asset('assets/images/svg/weather/' . $weather['icon'] . '.svg')) ?>"
+                                                        src="<?= $this->e($asset('assets/images/svg/weather/' .
+                                                        $weather['icon'] . '.svg')) ?>"
                                                         alt="<?= $this->e((string) $weather['temp']) ?>" />
                                                 </div>
                                             </div>
@@ -40,7 +41,7 @@
                                                     <?= $this->e(date('d.m.Y', $weather['created'])) ?>
                                                 </p>
                                                 <a href="https://openweathermap.org/" class="weather-card__source"
-                                                    target="_blank" rel="noreferrer"><small>openweathermap.org</small></a>
+                                                    target="_blank" rel="norefferer">openweathermap.org</a>
                                             </div>
                                         </div>
                                     </div>

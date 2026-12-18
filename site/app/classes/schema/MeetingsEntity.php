@@ -26,7 +26,6 @@ use vakata\files\File;
  * @property ?string $video_live
  * @property ?CommitteesEntity $committees
  * @property LanguagesEntity $languages
- * @property \vakata\collection\Collection<int,MeetingFilesEntity> $meeting_files
  */
 class MeetingsEntity extends Entity
 {
@@ -46,7 +45,7 @@ class MeetingsEntity extends Entity
     {
         return Collection::from($this->meeting_files)
             ->map(function (MeetingFilesEntity $item): ?File {
-                return $item->uploads?->file();
+                return $item->uploads->file();
             })
             ->compact()
             ->toArray();

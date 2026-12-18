@@ -22,7 +22,7 @@ class AccordionWidgets implements WidgetInterface
     public function render(): string
     {
         return $this->views->render(
-            'pages::accordionwidget',
+            'pages::accordion_widget',
             [
                 'title'     => isset($this->params['title']) && strlen(trim((string) $this->params['title'])) ?
                     trim((string) $this->params['title']) :

@@ -6,6 +6,7 @@ namespace schema;
 
 use vakata\collection\Collection;
 use vakata\database\schema\Entity;
+use vakata\files\File;
 
 /**
  * @property int $banner
@@ -16,7 +17,7 @@ use vakata\database\schema\Entity;
  */
 class BannersEntity extends Entity
 {
-    /** @return Collection<int,BannerImagesEntity> */
+    /** @phpstan-ignore missingType.generics */
     public function getImages(): Collection
     {
         return Collection::from($this->banner_images);

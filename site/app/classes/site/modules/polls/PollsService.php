@@ -20,8 +20,7 @@ class PollsService
         protected DBInterface $db,
         protected CacheInterface $cache,
         protected Config $config
-    )
-    {
+    ) {
     }
     /**
      * @psalm-suppress all
@@ -66,7 +65,8 @@ class PollsService
         if (isset($params['term'])) {
             $repo->where(
                 'polls.tsindex @@ websearch_to_tsquery(?, ?)',
-                [ ($lang === 1 ? 'bulgarian' : 'english'), $params['term'] ]);
+                [ ($lang === 1 ? 'bulgarian' : 'english'), $params['term'] ]
+            );
         }
         $columns = [ 'title', 'visible_beg' ];
 
@@ -113,7 +113,6 @@ class PollsService
                 throw new ValidationException();
             }
             $this->cache->set('polls_' . $poll->poll . '_' . $hash->getClaim('hash'), 1, time() + 15 * 60);
-
         } catch (\Throwable $e) {
             throw new ValidationException('forms.captcha.invalid');
         }
@@ -163,8 +162,7 @@ class PollsService
                                     'content'   => null
                                 ];
                             }
-                        }
-                        else {
+                        } else {
                             $save[] = [
                                 'ans'       => $id,
                                 'question'  => $question->question,

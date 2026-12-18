@@ -12,9 +12,8 @@
  * @var bool $hasImage
  * @var ?bool $success
  * @var ?array $errors
- * @var string $captcha
- * @var string $hash
  * @var string $cspNonce
+ * @var string $subtitle
  */
 ?>
 <?php
@@ -38,7 +37,11 @@ $this->layout(
         <?= $widget->render() ?>
     <?php endforeach ?>
     <div class="container">
-        <?= $this->insert('site::breadcrumb', [ 'breadcrumb' => $page->breadcrumb(), 'title' => $page->title() ]) ?>
+        <?= $this->insert('site::breadcrumb', [ 
+            'breadcrumb' => $page->breadcrumb(), 
+            'title' => $page->title(), 
+            'subtitle' => $subtitle ]) 
+        ?>
         <?= $this->insert('site::filters', [ 'action' => $page->url(), 'params' => $pagination->getParams() ]) ?>
 
         <?php if (count($news)) : ?>
@@ -87,17 +90,6 @@ $this->layout(
         <?php else : ?>
             <p class="alert alert-danger"><?= $this->e($intl('records.none')) ?></p>
         <?php endif ?>
-        <?= $this->insert(
-            'site::subscribe',
-            [
-                'success'   => $success,
-                'errors'    => $errors,
-                'captcha'   => $captcha,
-                'hash'      => $hash,
-                'cspNonce'  => $cspNonce,
-                'page'      => $page
-            ]
-        ) ?>
     </div>
     <?php foreach ($widgets['after-main'] ?? [] as $widget) : ?>
         <?= $widget->render() ?>
@@ -107,8 +99,9 @@ $this->layout(
 <?= $this->insert(
     'site::footer',
     [
-        'bottomMenu' => $page->site()->getMenuByName($page->language()->lang(), 'menu_bottom'),
-        'footerMenu' => $page->site()->getMenuByName($page->language()->lang(), 'footer'),
-        'page'       => $page
+        'bottomMenu'    => $page->site()->getMenuByName($page->language()->lang(), 'menu_bottom'),
+        'footerMenuTop' => $page->site()->getMenuByName($page->language()->lang(), 'footer_menu_top'),
+        'footerMenu'    => $page->site()->getMenuByName($page->language()->lang(), 'footer'),
+        'page'          => $page
     ]
 ) ?>

@@ -24,14 +24,15 @@ $images = $banners->getImages();
                 </div>
             <?php endif ?>
             <div class="banner-carousel__container">
-                <button class="banner-carousel__prev" id="<?= $this->e($id) ?>_prev"
-                    aria-label="<?= $this->e($intl('site.previous')) ?>" title="<?= $this->e($intl('site.previous')) ?>"></button>
+                <button class="banner-carousel__prev" id="<?= $this->e($id) ?>_prev" 
+                    aria-label="<?= $this->e($intl('предишна стъпка')) ?>"
+                    title="<?= $this->e($intl('назад')) ?>"></button>
                 <div class="banner-carousel">
                     <div class="banner-carousel__track">
                         <?php foreach ($images as $image) : ?>
                             <?php if ($img = $image->getFile()) : ?>
                                 <a href="<?= $this->e($image->getUrl() ? $url($image->getUrl()) : '#') ?>"
-                                    class="banner-carousel__item" aria-label="<?= $this->e($image->getTitle()) ?>" title="<?= $this->e($image->getTitle()) ?>">
+                                    class="banner-carousel__item" title="<?= $this->e($image->getTitle()) ?>">
                                     <img src="<?= $this->e($url($upload($img->id(), [ 'w' => 288, 'h' => 192 ]))) ?>"
                                         alt="" aria-hidden="true">
                                 </a>
@@ -40,7 +41,8 @@ $images = $banners->getImages();
                     </div>
                 </div>
                 <button class="banner-carousel__next" id="<?= $this->e($id) ?>_next" class="carousel-btn"
-                    aria-label="<?= $this->e($intl('site.next')) ?>" title="<?= $this->e($intl('site.next')) ?>"></button>
+                    aria-label="<?= $this->e($intl('следваща стъпка')) ?>"
+                    title="<?= $this->e($intl('напред')) ?>"></button>
             </div>
         </section>
         <hr>

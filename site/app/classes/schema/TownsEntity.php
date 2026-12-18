@@ -22,6 +22,7 @@ use vakata\files\File;
  * @property string $created
  * @property ?string $updated
  * @property LanguagesEntity $languages
+ * @property \vakata\collection\Collection<int,ContactsEntity> $contacts
  * @property \vakata\collection\Collection<int,TownImagesEntity> $town_images
  */
 class TownsEntity extends Entity
@@ -39,7 +40,7 @@ class TownsEntity extends Entity
     {
         return Collection::from($this->town_images)
             ->map(function (TownImagesEntity $item): ?File {
-                return $item->uploads?->file();
+                return $item->uploads->file();
             })
             ->compact()
             ->toArray();
@@ -64,10 +65,10 @@ class TownsEntity extends Entity
     {
         return $this->phones ?
             array_map(
-                function (array $item): string {
+                function (array $item): ?string {
                     return preg_replace('/[^0-9]/', '', (string) $item['phone']);
                 },
-                json_decode($this->phones, true)
+                json_decode($this->phones, true) ?? ""
             ) :
             [];
     }
@@ -84,6 +85,6 @@ class TownsEntity extends Entity
     }
     public function getCoordinates(): array
     {
-        return json_decode($this->coordinates, true);
+        return json_decode($this->coordinates, true) ?? ['lat' => 0, 'lng' => 0];
     }
 }

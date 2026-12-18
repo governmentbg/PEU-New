@@ -1,0 +1,52 @@
+.mailbox {
+    &__header {
+        margin-bottom: $spacing-2;
+        padding-bottom: $spacing-1;
+
+        color: var(--blacks-black-500, #304166);
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.4;
+
+        border-bottom: 1px solid $black-200;
+    }
+
+    &__content {
+        ul {
+            li {
+
+
+                &:nth-child(odd) {
+                    background-color: $black-50;
+                }
+            }
+        }
+    }
+
+    .mail {
+        padding: $spacing-2;
+
+        &__title {
+            color: var(--states-info, #005FCC);
+            font-size: 1.25rem;
+            font-weight: 400;
+            line-height: 1.4
+        }
+
+        &__sender {
+            margin-bottom: $spacing-05;
+            color: var(--blacks-black-500, #304166);
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        &__time {
+            color: var(--blacks-black-500, #304166);
+            font-size: 1rem;
+            line-height: 1.5;
+            /* 150% */
+        }
+
+    }
+}

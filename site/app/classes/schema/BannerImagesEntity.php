@@ -20,7 +20,7 @@ class BannerImagesEntity extends Entity
 {
     public function getFile(): ?File
     {
-        return $this->uploads?->file();
+        return $this->uploads->file();
     }
     public function getUrl(): ?string
     {

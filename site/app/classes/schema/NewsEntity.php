@@ -65,7 +65,7 @@ class NewsEntity extends Entity
     {
         return Collection::from($this->news_files)
             ->map(function (NewsFilesEntity $item): ?File {
-                return $item->uploads?->file();
+                return $item->uploads->file();
             })
             ->compact()
             ->toArray();
@@ -87,7 +87,7 @@ class NewsEntity extends Entity
     {
         return Collection::from($this->news_images)
             ->map(function (NewsImagesEntity $item): ?File {
-                return $item->uploads?->file();
+                return $item->uploads->file();
             })
             ->compact()
             ->toArray();

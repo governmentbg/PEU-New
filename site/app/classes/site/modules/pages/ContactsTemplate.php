@@ -51,7 +51,7 @@ class ContactsTemplate
                 return isset($item['mail']) && filter_var($item['mail'], FILTER_VALIDATE_EMAIL) &&
                     isset($item['title']) && strlen(trim($item['title']));
             }
-        ) ?? [];
+        );
     }
     public function get(Request $request): Response
     {

@@ -5,12 +5,8 @@ declare(strict_types=1);
 namespace site\modules\services;
 
 use vakata\views\Views;
-use RuntimeException;
-use vakata\http\Request;
 use webpublic\components\Page;
 use vakata\http\Response;
-use vakata\http\Uri;
-use webpublic\components\Pagination;
 use webpublic\components\ParamsContainer;
 use webpublic\modules\WidgetInterface;
 

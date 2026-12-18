@@ -12,9 +12,8 @@
  * @var \vakata\intl\Intl $intl
  */
 ?>
-
 <div class="container">
-    <section class="py-3">
+    <section class="py-5">
         <div class="row align-content-center">
             <?php if (isset($title)) : ?>
                 <div class="col-6">
@@ -30,7 +29,7 @@
             </div>
         </div>
         <div class="row my-3 g-3 g-md-4">
-            <?php foreach ($news as $item) : ?>
+            <?php foreach ($news ?? [] as $item) : ?>
                 <?php if ($type === 1) : ?>
                     <div class="col-md-6">
                         <a class="news-card" href="<?= $this->e($url(rtrim($link, '/') . '/' . $item->getUrl())) ?>">
@@ -44,7 +43,7 @@
                                         </div>
                                         <img src="<?= $this->e($url($upload($image->id(), [ 'w' => 210 ]))) ?>"
                                         alt="<?= $this->e($image->setting('title') ?? '') ?>">
-                                        <?php endif ?>
+                                    <?php endif ?>
                                     </div>
                                 </div>
                                 <div class="col-lg-8">

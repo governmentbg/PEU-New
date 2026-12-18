@@ -54,7 +54,7 @@ class CombinedWidget implements WidgetInterface
                             ])
                     );
 
-                    $response = @json_decode($response, true);
+                    $response = json_decode($response ?: "{}", true);
 
                     if (
                         is_array($response) &&

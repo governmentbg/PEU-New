@@ -39,11 +39,10 @@ class DocumentsService
     public function listing(int $lang, array $params, array $tags = [], int $page = 1, int $perpage = 10): array
     {
         $repo = $this->repository($lang)
-            ->limit($perpage, (max(1, $page) - 1) * $perpage)
-            ->order('datefor DESC')
+            ->paginate(max(1, $page), $perpage)
+            ->order('datefor DESC, document DESC')
             ->with('document_files', true, 'pos')
-            ->with('document_files.uploads')
-            ->limitOnMainTable(true);
+            ->with('document_files.uploads');
 
         if (count($tags)) {
             $repo->filter('tags.tag', $tags);
@@ -57,12 +56,23 @@ class DocumentsService
         if (isset($params['term'])) {
             $repo->where(
                 'documents.tsindex @@ websearch_to_tsquery(?, ?)',
-                [ ($lang === 1 ? 'bulgarian' : 'english'), $params['term'] ]);
+                [ ($lang === 1 ? 'bulgarian' : 'english'), $params['term'] ]
+            );
         }
 
         return [
             'count' => $repo->count(),
             'items' => $repo->collection([ 'title', 'datefor' ])
         ];
+    }
+    public function single(int $lang, int $id): ?DocumentsEntity
+    {
+        $repo = $this->repository($lang)
+            ->filter('document', $id)
+            ->with('document_files', true, 'pos')
+            ->with('document_files.uploads');
+
+        /** @var ?DocumentsEntity $item */
+        return $repo->select()[0] ?? null;
     }
 }

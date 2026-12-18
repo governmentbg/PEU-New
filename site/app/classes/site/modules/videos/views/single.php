@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @var \vakata\views\View $this
  * @var \site\components\Page $page
@@ -70,10 +71,17 @@ $this->layout(
                                 "youtube": { "customVars": { "wmode": "transparent" } }
                             }'>
                             <p class="vjs-no-js">
-                                To view this video please enable JavaScript, and consider upgrading to a web browser that
-                                <a href="https://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>
+                                To view this video please enable JavaScript, and consider upgrading 
+                                to a web browser that 
+                                <a href="https://videojs.com/html5-video-support/" target="_blank">
+                                    supports HTML5 video
+                                </a>
                             </p>
                         </video>
+                        <script nonce="<?= $this->e($cspNonce) ?>"
+                            src="<?= $this->e($asset('assets/scripts/video.min.js')) ?>"></script>
+                        <script nonce="<?= $this->e($cspNonce) ?>"
+                            src="<?= $this->e($asset('assets/scripts/youtube.js')) ?>"></script>
                     <?php endif ?>
                 </div>
                 <div class="page-content">
@@ -92,9 +100,10 @@ $this->layout(
 <?= $this->insert(
     'site::footer',
     [
-        'bottomMenu' => $page->site()->getMenuByName($page->language()->lang(), 'menu_bottom'),
-        'footerMenu' => $page->site()->getMenuByName($page->language()->lang(), 'footer'),
-        'page'       => $page
+        'bottomMenu'    => $page->site()->getMenuByName($page->language()->lang(), 'menu_bottom'),
+        'footerMenuTop' => $page->site()->getMenuByName($page->language()->lang(), 'footer_menu_top'),
+        'footerMenu'    => $page->site()->getMenuByName($page->language()->lang(), 'footer'),
+        'page'          => $page
     ]
 ) ?>
 <?php if ($cli) : ?>

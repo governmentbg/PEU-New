@@ -276,7 +276,7 @@ class Jobs extends BaseJobs
             }
 
             $downloader = new Downloader(
-                'http://' . $s[0] . '/'. $s[1],
+                'http://' . $s[0] . '/' . $s[1],
                 function (string $url) use ($s): string {
                     static $stack;
                     if (!$stack) {
@@ -318,12 +318,12 @@ class Jobs extends BaseJobs
                         $title = '';
                         if (
                             preg_match(
-                                '(' . preg_quote('<title') . '[^>]*>(.*?)' . preg_quote('</title') . ')i',
+                                '(' . preg_quote('<title') . '[^>]*>(.*?)' . preg_quote('</title') . ')is',
                                 $data,
                                 $m
                             )
                         ) {
-                            $title = $m[1];
+                            $title = trim($m[1]);
                         }
                         $meta = [];
                         if (

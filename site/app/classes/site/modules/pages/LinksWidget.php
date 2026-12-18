@@ -47,7 +47,7 @@ class LinksWidget implements WidgetInterface
         }
 
         return $this->views->render(
-            'pages::linkswidget',
+            'pages::links_widget',
             [
                 'columns' => $columns,
                 'title'     => isset($this->params['title']) && strlen(trim($this->params['title'])) ?

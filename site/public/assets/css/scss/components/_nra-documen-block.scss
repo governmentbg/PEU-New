@@ -1,0 +1,15 @@
+.document-block {
+    padding-bottom: $spacing-2;
+    border-top: 1px solid $dark-blue-100;
+
+    &__title {
+        margin-top: $spacing-2;
+        font-size: 1.25rem;
+    }
+
+    &__files {
+        .document {
+            background-size: 1.5rem;
+        }
+    }
+}

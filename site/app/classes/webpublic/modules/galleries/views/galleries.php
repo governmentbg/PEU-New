@@ -51,7 +51,7 @@ SIBLINGS
         <strong><?= $this->e($item->title) ?></strong>
     </p>
     <p><small><?= $this->e($item->fordate) ?></small></p>
-    <?php foreach ($item->images() as $image) : ?>
+    <?php foreach ($item->getImages() as $image) : ?>
         <img src="<?= $this->e($upload($image->id(), [ 'w' => 200, 'h' => 100 ])) ?>" />
     <?php endforeach ?>
 <?php endforeach ?>

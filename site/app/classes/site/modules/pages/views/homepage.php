@@ -29,10 +29,7 @@ $this->layout(
     ]
 ) ?>
 <main>
-    <?php foreach ($widgets['before-main'] ?? [] as $widget) : ?>
-        <?= $widget->render() ?>
-    <?php endforeach ?>
-    <?php foreach ($widgets['after-main'] ?? [] as $widget) : ?>
+    <?php foreach ($widgets['main'] ?? [] as $widget) : ?>
         <?= $widget->render() ?>
     <?php endforeach ?>
 </main>
@@ -40,8 +37,9 @@ $this->layout(
 <?= $this->insert(
     'site::footer',
     [
-        'bottomMenu' => $page->site()->getMenuByName($page->language()->lang(), 'menu_bottom'),
-        'footerMenu' => $page->site()->getMenuByName($page->language()->lang(), 'footer'),
-        'page'       => $page
+        'bottomMenu'    => $page->site()->getMenuByName($page->language()->lang(), 'menu_bottom'),
+        'footerMenuTop' => $page->site()->getMenuByName($page->language()->lang(), 'footer_menu_top'),
+        'footerMenu'    => $page->site()->getMenuByName($page->language()->lang(), 'footer'),
+        'page'          => $page
     ]
 ) ?>

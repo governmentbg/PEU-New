@@ -6,9 +6,6 @@ namespace site\modules\news;
 
 use vakata\views\Views;
 use RuntimeException;
-use site\helpers\Captcha;
-use site\modules\subscriptions\SubscriptionsService;
-use site\helpers\SubscriptionsTrait;
 use vakata\http\Request;
 use webpublic\components\Page;
 use vakata\http\Response;
@@ -22,7 +19,6 @@ class NewsTemplate
 {
     /**
      * @param NewsService $service
-     * @param SubscriptionsService $subscriptions
      * @param Page $page
      * @param Views $views
      * @param ParamsContainer $params
@@ -31,7 +27,6 @@ class NewsTemplate
      */
     public function __construct(
         protected NewsService $service,
-        protected SubscriptionsService $subscriptions,
         protected Page $page,
         protected Views $views,
         protected Intl $intl,
@@ -45,11 +40,7 @@ class NewsTemplate
         /** @var Uri $turl */
         $turl = $req->getAttribute('turl');
         if ((int)$turl->getSegment(0)) {
-            $news = $this->service->single(
-                (int)$this->page->language()->lang(),
-                (int)$turl->getSegment(0),
-                $this->params->getArray('tags')
-            );
+            $news = $this->service->single((int)$this->page->language()->lang(), (int)$turl->getSegment(0));
             if (!$news) {
                 throw new RuntimeException('Page not found', 404);
             }
@@ -71,10 +62,10 @@ class NewsTemplate
                 trim($req->getQuery('term')) :
                 null,
             'start' => $req->getQuery('start') && strtotime($req->getQuery('start')) !== false ?
-                date('Y-m-d', strtotime($req->getQuery('start'))) :
+                date('Y-m-d', strtotime($req->getQuery('start')) ?: 0) :
                 null,
             'end'   => $req->getQuery('end') && strtotime($req->getQuery('end')) !== false ?
-                date('Y-m-d', strtotime($req->getQuery('end'))) :
+                date('Y-m-d', strtotime($req->getQuery('end')) ?: 0) :
                 null
         ];
 
@@ -95,8 +86,6 @@ class NewsTemplate
         );
         $pagination->setItemsCount($count);
 
-        $code = Captcha::generateCode();
-
         return new Response(
             200,
             $this->views->render(
@@ -106,9 +95,8 @@ class NewsTemplate
                     'widgets'       => $this->widgets,
                     'news'          => $items,
                     'pagination'    => $pagination,
+                    'subtitle'      => $this->params->getString('subtitle', '') ?? '',
                     'hasImage'      => $this->params->getBool('image'),
-                    'captcha'       => Captcha::draw($code),
-                    'hash'          => $this->subscriptions->hash($code),
                     'errors'        => $req->getQuery('error', null),
                     'success'       => $req->getQuery('success', null)
                 ]

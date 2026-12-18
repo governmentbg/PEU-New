@@ -3,7 +3,7 @@
  * @var \vakata\views\View $this
  * @var \site\components\Page $page
  * @var callable (string, array<string,string>=, bool=): string $asset
- * @var callable (string, array<string,scalar>=): string $upload
+ * @var callable $upload
  * @var \vakata\intl\Intl $intl
  * @var \vakata\http\Uri $url
  * @var \vakata\http\Uri $turl
@@ -54,8 +54,8 @@ SIBLINGS
         </a>
     </p>
     <p><small><?= $this->e($item->fordate) ?></small></p>
-    <?php if ($item->file()) : ?>
-        <img src="<?= $this->e($upload($item->file()->id(), [ 'w' => 200, 'h' => 100 ])) ?>" />
+    <?php if ($item->getImage()) : ?>
+        <img src="<?= $this->e($upload($item->getImage()->id(), [ 'w' => 200, 'h' => 100 ])) ?>" />
     <?php endif ?>
 <?php endforeach ?>
 

@@ -10,6 +10,7 @@
  * @var ?string $messagesLink
  * @var ?\schema\MessagesEntity $message
  * @var callable $upload
+ * @var callable $asset
  * @var callable $isExternalLink
  */
 ?>
@@ -18,7 +19,7 @@
 $site = $page->site();
 
 $title = $page->getParam('title');
-$subtitle = $page->getParam('subtitle');
+$subtitle = $page->getParam('subtitle') ?? "";
 ?>
 <?php if (isset($message)) : ?>
     <div id="notice" class="notice" role="alert">
@@ -31,18 +32,20 @@ $subtitle = $page->getParam('subtitle');
                 <?php endif ?>
             </p>
         </div>
-        <button id="noticeClose" class="u-btn-close" aria-label="<?= $this->e($intl('site.close')) ?>" title="<?= $this->e($intl('site.close')) ?>"></button>
+        <button id="noticeClose" class="u-btn-close" 
+            aria-label="<?= $this->e($intl('затвори съобщението')) ?>"
+            title="<?= $this->e($intl('затвори')) ?>"></button>
     </div>
 <?php endif ?>
 <header>
     <div class="container">
-        <div class="row">
-            <div class="col-auto">
+        <div class="row g-0 g-md-3">
+            <div class="col-lg-auto col-xl-6">
                 <a href="<?= $this->e($url($homepage->url())) ?>" class="brand">
                     <div class="brand__image">
                         <?php if ($page->getLogo()) : ?>
-                            <img src="<?= $this->e($url($upload($page->getLogo()))) ?>"
-                                alt="" aria-hidden="true">
+                            <img src="<?= $this->e($url($upload($page->getLogo()))) ?>" 
+                                alt="<?= $this->e($subtitle) ?>">
                         <?php endif ?>
                     </div>
                     <div class="brand__title">
@@ -55,6 +58,34 @@ $subtitle = $page->getParam('subtitle');
                     </div>
                 </a>
             </div>
+            <div class="col-lg-auto col-xl-6 toggle-vissibillity">
+                <div class="header-info-area">
+                    <div class="brand-nra">
+                        <div class="brand-nra__image" aria-hidden="true">
+                            <?php if ($page->getLogoRight()) : ?>
+                                <img src="<?= $this->e($url($upload($page->getLogoRight()))) ?>" 
+                                    alt="<?= $this->e($subtitle) ?>">
+                            <?php endif ?>
+                        </div>
+                        <div class="brand-nra__title">
+                            <a href="<?= $this->e($url($homepage->url())) ?>">
+                                <?= $this->e($intl('header.information_center')) ?>
+                            </a>
+                            <?php $phones = preg_split('#;#', $page->getParam('phone') ?? "") ?: []; ?>
+                            <?php foreach ($phones as $phone) : ?>
+                            <a href="tel:<?= $this->e(trim($phone)) ?>">
+                                <?= $this->e($phone) ?>
+                            </a>
+                            <?php endforeach; ?>
+                            <?php if ($page->getParam('mail')) : ?>
+                                <a href="mailto:<?= $this->e($page->getParam('mail')) ?>">
+                                    <?= $this->e($page->getParam('mail')) ?>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <nav class="main-nav navbar">
@@ -64,12 +95,12 @@ $subtitle = $page->getParam('subtitle');
                     <div class="col-auto separator me-auto">
                         <button class="main-nav__hamburger" data-bs-toggle="collapse" data-bs-target="#mainNav"
                             aria-controls="mainNav" aria-expanded="false"
-                                aria-label="<?= $this->e($intl('menu.content')) ?>">
+                                aria-label="<?= $this->e($intl('menu.toggle')) ?>">
                             <span><?= $this->e($intl('menu.content')) ?></span>
                         </button>
                         <div class="collapse navbar-collapse" id="mainNav">
                             <button id="mainNavClose" class="u-btn-close"
-                                aria-label="<?= $this->e($intl('menu.close')) ?>" title="<?= $this->e($intl('menu.close')) ?>">
+                                aria-label="<?= $this->e($intl('menu.close')) ?>">
                             </button>
                             <div class="main-nav__container">
                                 <ul class="main-nav__list">
@@ -93,8 +124,8 @@ $subtitle = $page->getParam('subtitle');
                     <div>
                         <a href="#" class="brand">
                             <div class="brand__image">
-                                <?php if ($page->getLogo()) : ?>
-                                    <img src="<?= $this->e($url($upload($page->getLogo()))) ?>"
+                                <?php if ($page->getLogoRight()) : ?>
+                                    <img src="<?= $this->e($url($upload($page->getLogoRight()))) ?>"
                                         alt="">
                                 <?php endif ?>
                             </div>
@@ -113,7 +144,7 @@ $subtitle = $page->getParam('subtitle');
                     <div class="col-auto separator ms-auto">
                         <div class="more-nav">
                             <button class="more-nav__toggler" aria-label="<?= $this->e('topmenu.title') ?>"
-                                aria-expanded="false" title="<?= $this->e('topmenu.title') ?>"></button>
+                                aria-expanded="false"></button>
                             <ul class="more-nav__list">
                                 <?php foreach ($top as $item) : ?>
                                     <li>
@@ -133,7 +164,8 @@ $subtitle = $page->getParam('subtitle');
                 <div class="col-auto">
                     <div class="search-lang">
                         <div class="top-search">
-                            <button class="top-search-toggle" aria-label="<?= $this->e($intl('search.openButton')) ?>" aria-expanded="false" title="<?= $this->e($intl('search.openButton')) ?>">
+                            <button class="top-search-toggle" aria-label="open search" aria-expanded="false"
+                                title="<?= $this->e($intl('header.menu.search')) ?>">
                             </button>
                             <form id="topSarch" class="top-search__form" method="GET"
                                 action="<?= $this->e($url($page->language()->code() . '/search')) ?>">
@@ -165,7 +197,9 @@ $subtitle = $page->getParam('subtitle');
                                 </span>
                             </a>
                         <?php endif ?>
-                        <button class="a11y-tools__button" aria-expanded="false" aria-label="<?= $this->e($intl('site.accessibility')) ?>" title="<?= $this->e($intl('site.accessibility')) ?>"></button>
+                        <button class="a11y-tools__button" aria-expanded="false" 
+                            title="<?= $this->e($intl('header.menu.a11y')) ?>"
+                            aria-label="<?= $this->e($intl('header.show_hide_a11y_tools')) ?>"></button>
                     </div>
                 </div>
             </div>

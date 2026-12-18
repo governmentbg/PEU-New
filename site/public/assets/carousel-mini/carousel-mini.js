@@ -42,7 +42,7 @@ const carousel = (opts = {}) => {
         carouselSelector: '.carousel-mini',
         itemSelector: '.carousel-mini-item',
         navSelector: '.carousel-mini-nav',
-        ride: false,
+        ride: true,
         rideInterval: 3000,
         showArrows: true,
         stopRideOnHover: true,
@@ -125,7 +125,6 @@ const carousel = (opts = {}) => {
         const p = document.createElement('button');
         p.classList.add('carousel-mini-prev');
         p.setAttribute('aria-label', 'previous');
-        p.setAttribute('aria-title', 'previous');
         p.addEventListener('click', prev);
         p.addEventListener('focus', ci);
         p.addEventListener('blur', sr);
@@ -134,7 +133,6 @@ const carousel = (opts = {}) => {
         const n = document.createElement('button');
         n.classList.add('carousel-mini-next');
         n.setAttribute('aria-label', 'next');
-        n.setAttribute('aria-title', 'next');
         n.addEventListener('click', next);
         n.addEventListener('focus', ci);
         n.addEventListener('blur', sr);

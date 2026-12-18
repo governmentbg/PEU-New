@@ -24,7 +24,6 @@ use vakata\files\File;
  * @property \vakata\collection\Collection<int,TagsEntity> $tags via gallery_tags
  * @property LanguagesEntity $languages
  * @property ?SitesEntity $sites
- * @property \vakata\collection\Collection<int,EventsEntity> $events
  * @property \vakata\collection\Collection<int,GalleryImagesEntity> $gallery_images
  */
 class GalleriesEntity extends Entity
@@ -36,7 +35,7 @@ class GalleriesEntity extends Entity
     {
         return Collection::from($this->gallery_images)
             ->map(function (GalleryImagesEntity $item): ?File {
-                return $item->uploads?->file();
+                return $item->uploads->file();
             })
             ->compact()
             ->toArray();
@@ -46,7 +45,7 @@ class GalleriesEntity extends Entity
         $collection = Collection::from($this->gallery_images);
 
         return isset($collection[0]) ?
-            $collection[0]?->uploads?->file() :
+            $collection[0]->uploads->file() :
             null;
     }
     public function getDate(): int

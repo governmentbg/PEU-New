@@ -59,10 +59,10 @@ class GalleryTemplate
                 trim($req->getQuery('term')) :
                 null,
             'start' => $req->getQuery('start') && strtotime($req->getQuery('start')) !== false ?
-                date('Y-m-d', strtotime($req->getQuery('start'))) :
+                date('Y-m-d', strtotime($req->getQuery('start')) ?: 0) :
                 null,
             'end'   => $req->getQuery('end') && strtotime($req->getQuery('end')) !== false ?
-                date('Y-m-d', strtotime($req->getQuery('end'))) :
+                date('Y-m-d', strtotime($req->getQuery('end')) ?: 0) :
                 null
         ];
 

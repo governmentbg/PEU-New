@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace site\modules\pages;
 
 use vakata\views\Views;
-use vakata\database\DBInterface;
 use vakata\http\Request;
 use webpublic\components\Page;
 use vakata\http\Response;

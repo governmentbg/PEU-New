@@ -57,8 +57,7 @@ class VideosService
         array $tags = [],
         int $page = 1,
         int $perpage = 10
-    ): array
-    {
+    ): array {
         $repo = $this->repository($lang)
             ->limit($perpage, (max(1, $page) - 1) * $perpage, true)
             ->sort('fordate', true);
@@ -75,7 +74,8 @@ class VideosService
         if (isset($params['term'])) {
             $repo->where(
                 'videos.tsindex @@ websearch_to_tsquery(?, ?)',
-                [ ($lang === 1 ? 'bulgarian' : 'english'), $params['term'] ]);
+                [ ($lang === 1 ? 'bulgarian' : 'english'), $params['term'] ]
+            );
         }
 
         return [

@@ -3,7 +3,7 @@
  * @var \vakata\views\View $this
  * @var \site\components\Page $page
  * @var callable (string, array<string,string>=, bool=): string $asset
- * @var callable (string, array<string,scalar>=): string $upload
+ * @var callable $upload
  * @var \vakata\intl\Intl $intl
  * @var \schema\NewsEntity $news
  * @var array<string,array<\webpublic\modules\WidgetInterface>> $widgets
@@ -46,8 +46,8 @@ SIBLINGS
 
 <h1><?= $this->e($news->title) ?></h1>
 <p><?= $this->e($news->fordate) ?></p>
-<?php if ($news->file()) : ?>
-    <img src="<?= $this->e($upload($news->file()->id(), [ 'w' => 600 ])) ?>" />
+<?php if ($news->getImage()) : ?>
+    <img src="<?= $this->e($upload($news->getImage()->id(), [ 'w' => 600 ])) ?>" />
 <?php endif ?>
 <?= $news->content ?>
 

@@ -49,7 +49,7 @@ class NewsLinksWidget implements WidgetInterface
                     1,
                     $this->page->language()->lang(),
                     $params->getArray('tags'),
-                    $params->getInt('count', 4)
+                    $params->getInt('count', 4) ?? 0
                 ),
                 'title'     => $params->getNonEmptyString('title'),
                 'link'      => $params->getNonEmptyString('link'),

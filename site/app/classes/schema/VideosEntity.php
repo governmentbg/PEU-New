@@ -36,7 +36,7 @@ class VideosEntity extends Entity
     public function getImage(): File|string|null
     {
         if ($this->image) {
-            return $this->image_uploads->file();
+            return $this->image_uploads?->file();
         }
         if ($this->poster) {
             return $this->poster;
@@ -47,7 +47,7 @@ class VideosEntity extends Entity
     public function getVideo(): File|string|null
     {
         if ($this->file) {
-            return $this->file_uploads->file();
+            return $this->file_uploads?->file();
         }
         if ($this->url) {
             return $this->url;
@@ -72,7 +72,7 @@ class VideosEntity extends Entity
     {
         return Collection::from($this->video_files)
             ->map(function (VideoFilesEntity $item): ?File {
-                return $item->uploads?->file();
+                return $item->uploads->file();
             })
             ->compact()
             ->toArray();

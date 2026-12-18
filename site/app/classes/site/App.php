@@ -14,19 +14,17 @@ use site\helpers\Router;
 use site\modules\subscriptions\SubscriptionsService;
 use site\modules\banners\BannersImagesWidget;
 use site\modules\banners\BannersWidget;
-use site\modules\committees\CommitteesTemplate;
-use site\modules\events\EventsTemplate;
-use site\modules\events\EventsWidget;
 use vakata\config\Config;
 use vakata\http\Response;
 use site\modules\galleries\GalleryTemplate;
-use site\modules\meetings\MeetingsTemplate;
-use site\modules\messages\MessagesTemplate;
 use site\modules\news\NewsTemplate;
 use site\modules\news\NewsWidget;
 use site\modules\pages\AccordionWidgets;
+use site\modules\pages\FaqWidgets;
+use site\modules\pages\TaxesInsuranceWidgets;
+use site\modules\pages\AccordionSidebarWidgets;
+use site\modules\pages\BlocksWidgets;
 use site\modules\pages\CombinedWidget;
-use site\modules\pages\ContactsTemplate;
 use site\modules\pages\DocumentsWidget;
 use site\modules\pages\HomepageTemplate;
 use site\modules\pages\LinksIconsWidget;
@@ -34,25 +32,36 @@ use site\modules\pages\LinksWidget;
 use site\modules\pages\SliderWidget;
 use site\modules\pages\PageTemplate;
 use site\modules\pages\SearchTemplate;
+use site\modules\pages\LocalSearchTemplate;
 use site\modules\pages\RichtextWidget;
 use site\modules\pages\SitemapTemplate;
 use site\modules\pages\TextWidget;
 use site\modules\polls\PollsTemplate;
 use site\modules\services\ServicesTemplate;
-use site\modules\towns\TownsTemplate;
+use site\modules\pages\PageNavigationTemplate;
 use site\modules\videos\VideosTemplate;
 use vakata\http\Request;
 use vakata\jwt\JWT;
 use vakata\views\Views;
 use site\Jobs;
+use site\modules\contacts\ContactsTemplate as SettlementsContactsTemplate;
+use site\modules\contacts\ContactsWidget;
 use site\modules\documents\DocumentsTemplate;
+use site\modules\dok\DokTemplate;
+use site\modules\dok\DokWidget;
 use site\modules\galleries\GalleriesWidget;
+use site\modules\jobs\JobsTemplate;
+use site\modules\messages\MessagesTemplate;
 use site\modules\news\NewsLinksWidget;
-use site\modules\procurements\ProcurementsTemplate;
+use site\modules\nraservices\NraservicesTemplate;
+use site\modules\pages\CategoryServicesTemplate;
+use site\modules\pages\ContactsTemplate;
+use site\modules\pages\TaxesTemplate;
+use site\modules\pages\TaxesWidgets;
+use site\modules\pages\TaxesListWidgets;
 use site\modules\videos\VideoWidget;
 use vakata\http\Uri;
 use vakata\mail\driver\SenderInterface;
-use webpublic\modules\WidgetInterface;
 
 class App extends BaseApp
 {
@@ -84,7 +93,9 @@ class App extends BaseApp
                 "MAIL_FROM"                     => "",
                 "MAIL_API_URL"                  => "",
                 "MAIL_API_SIGNATURE_KEY"        => "signature",
-                "MAIL_API_ENCRYPTION_KEY"       => "encryption"
+                "MAIL_API_ENCRYPTION_KEY"       => "encryption",
+                "CALENDAR_URL"                  => "calendar",
+                "CONTACTS_URL"                  => "contacts",
             ]
         );
     }
@@ -95,30 +106,33 @@ class App extends BaseApp
     protected function templateMapper(string $name): string
     {
         $map = [
-            'news'          => NewsTemplate::class,
-            'events'        => EventsTemplate::class,
-            'page'          => PageTemplate::class,
-            'searchpage'    => SearchTemplate::class,
-            'homepage'      => HomepageTemplate::class,
-            'committees'    => CommitteesTemplate::class,
-            'meetings'      => MeetingsTemplate::class,
-            'messages'      => MessagesTemplate::class,
-            'contacts'      => ContactsTemplate::class,
-            'sitemap'       => SitemapTemplate::class,
-            'towns'         => TownsTemplate::class,
-            'gallery'       => GalleryTemplate::class,
-            'services'      => ServicesTemplate::class,
-            'polls'         => PollsTemplate::class,
-            'videos'        => VideosTemplate::class,
-            'procurements'  => ProcurementsTemplate::class,
-            'documents'     => DocumentsTemplate::class
+            'news'              => NewsTemplate::class,
+            'page'              => PageTemplate::class,
+            'searchpage'        => SearchTemplate::class,
+            'homepage'          => HomepageTemplate::class,
+            'contacts'          => ContactsTemplate::class,
+            'messages'          => MessagesTemplate::class,
+            'sitemap'           => SitemapTemplate::class,
+            'gallery'           => GalleryTemplate::class,
+            'services'          => ServicesTemplate::class,
+            'polls'             => PollsTemplate::class,
+            'videos'            => VideosTemplate::class,
+            'settlements'       => SettlementsContactsTemplate::class,
+            'nraservices'       => NraservicesTemplate::class,
+            'dok'               => DokTemplate::class,
+            'jobs'              => JobsTemplate::class,
+            'page_navigation'   => PageNavigationTemplate::class,
+            'documents'         => DocumentsTemplate::class,
+            'category_services' => CategoryServicesTemplate::class,
+            'taxes'             => TaxesTemplate::class,
+            'local_search'      => LocalSearchTemplate::class,
         ];
 
         return $map[$name] ?? throw new RuntimeException('Unknown template ' . $name);
     }
     /**
      * @param string $name
-     * @return class-string<WidgetInterface>
+     * @return class-string<\webpublic\modules\WidgetInterface>
      */
     protected function widgetMapper(string $name): string
     {
@@ -127,7 +141,6 @@ class App extends BaseApp
             'richtext'          => RichtextWidget::class,
             'text'              => TextWidget::class,
             'links-icons'       => LinksIconsWidget::class,
-            'events'            => EventsWidget::class,
             'links'             => LinksWidget::class,
             'banners'           => BannersWidget::class,
             'banners-images'    => BannersImagesWidget::class,
@@ -137,7 +150,15 @@ class App extends BaseApp
             'combined'          => CombinedWidget::class,
             'news_links'        => NewsLinksWidget::class,
             'galleries'         => GalleriesWidget::class,
-            'video'             => VideoWidget::class
+            'settlements'       => ContactsWidget::class,
+            'dok'               => DokWidget::class,
+            'faq'               => FaqWidgets::class,
+            'blocks'            => BlocksWidgets::class,
+            'taxes_insurance'   => TaxesInsuranceWidgets::class,
+            'accordion_sidebar' => AccordionSidebarWidgets::class,
+            'taxes'             => TaxesWidgets::class,
+            'taxes_list'        => TaxesListWidgets::class,
+            'video'             => VideoWidget::class,
         ];
         return $map[$name] ?? throw new RuntimeException('Unknown widget ' . $name);
     }
@@ -296,6 +317,7 @@ class App extends BaseApp
             if ($preview || (int)$page->getSetting('nocache')) {
                 $res->withAddedHeader('X-No-Cache', '1');
             }
+
             return $res;
         } catch (\Throwable $e) {
             $code = (int)($e->getCode() >= 400 && $e->getCode() < 600 ? $e->getCode() : 500);
@@ -448,7 +470,7 @@ class App extends BaseApp
                                 'site::subscriptions',
                                 [
                                     'page'          => $site->getHomepage(1),
-                                    'pages'         => isset($error) || !isset($pages) ? null : $pages,
+                                    'pages'         => isset($error) ? null : $pages ?? [],
                                     'captcha'       => Captcha::draw($code),
                                     'hash'          => $subscriptions->hash($code),
                                     'errors'        => $error ?? $request->getQuery('error', null),
@@ -462,7 +484,7 @@ class App extends BaseApp
             )
             ->post(
                 '/' . ltrim($config->getString('SUBSCRIPTIONS_URL')),
-                function (Request $request) use ($subscriptions, $site, $config): Response {
+                function (Request $request) use ($subscriptions, $config): Response {
                     /** @var Uri $url */
                     $url = $request->getUrl();
                     $intl = $this->intl();
@@ -474,7 +496,6 @@ class App extends BaseApp
                     try {
                         $token = $subscriptions->validateSubscriptionsToken($params['token'] ?? '');
                         $subscriptions->saveSubscriptions((int) $token->getClaim('subscriber'), $params);
-
                     } catch (ValidationException $e) {
                         $errors = array_filter(
                             array_merge(
@@ -552,9 +573,6 @@ class App extends BaseApp
                             $error = true;
                         }
                     }
-                    if ((int) $request->getQuery('error') === 1) {
-                        $error = true;
-                    }
 
                     return new Response(
                         200,
@@ -589,7 +607,7 @@ class App extends BaseApp
                                     $config->getString('SUBSCRIPTIONS_CONFIRM_URL'),
                                     [
                                         'error' => 1,
-                                        'token' => $data
+                                        'token' => $data ?? ""
                                     ]
                                 )
                             );
@@ -628,19 +646,8 @@ class App extends BaseApp
                         if (!$page) {
                             throw new ValidationException('subscription.errors.invalidpage');
                         }
-                        if (
-                            !isset($params['operation']) ||
-                            !in_array($params['operation'], [ 'submit', 'check' ])
-                        ) {
-                            throw new ValidationException('subscription.errors.operation.invalid');
-                        }
 
-                        if ($params['operation'] === 'submit') {
-                            $subscriptions->subscribe($params, $page);
-                        } else {
-                            $subscriptions->check($params, $page);
-                        }
-
+                        $subscriptions->subscribe($params, $page);
                     } catch (ValidationException $e) {
                         $errors = array_filter(
                             array_merge(
@@ -684,7 +691,7 @@ class App extends BaseApp
                                 $code = Captcha::generateCode();
                                 $response->setBody(
                                     json_encode([
-                                        'success' => $params['operation'],
+                                        'success' => true,
                                         'captcha' => [
                                             'hash'  => $subscriptions->hash($code),
                                             'image' => Captcha::draw($code)
@@ -698,7 +705,8 @@ class App extends BaseApp
 
                         return $response;
                     }
-            });
+                }
+            );
 
         return $router->run($request);
     }

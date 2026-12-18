@@ -13,7 +13,7 @@ $path = ltrim($pagination->getPath(), '/');
 ?>
 
 <div class="page-pagination">
-    <nav class="pagination" aria-label="<?= $this->e($intl('site.pagination')) ?>">
+    <nav class="pagination" aria-label="pagination nav">
         <ul class="pagination__list">
             <?php if ($pagination->hasFirst()) : ?>
                 <li>

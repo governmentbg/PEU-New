@@ -14,12 +14,14 @@ class PageTemplate
 {
     /**
      * @param Page $page
+     * @param PageService $service
      * @param Views $views
      * @param ParamsContainer $params
      * @param array<string,list<WidgetInterface>> $widgets
      */
     public function __construct(
         protected Page $page,
+        protected PageService $service,
         protected Views $views,
         protected ParamsContainer $params,
         protected array $widgets = []
@@ -38,6 +40,10 @@ class PageTemplate
             default:
                 $sideMenu = null;
         }
+        $keywords = $this->params->getArray('keywords')
+        ? $this->service->getKeywords($this->params->getArray('keywords'))
+        : [];
+
         return new Response(
             200,
             $this->views->render(
@@ -45,8 +51,10 @@ class PageTemplate
                 [
                     'page'      => $this->page,
                     'widgets'   => $this->widgets,
+                    'subtitle'  => $this->params->getString('subtitle', ''),
                     'content'   => $this->params->getString('content', '') ?? '',
-                    'sideMenu'  => $sideMenu
+                    'sideMenu'  => $sideMenu,
+                    'keywords'  => $keywords,
                 ]
             )
         );

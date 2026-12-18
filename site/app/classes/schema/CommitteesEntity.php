@@ -20,7 +20,6 @@ use vakata\files\File;
  * @property string $visible_beg
  * @property ?string $visible_end
  * @property LanguagesEntity $languages
- * @property \vakata\collection\Collection<int,CommitteeFilesEntity> $committee_files
  * @property \vakata\collection\Collection<int,MeetingsEntity> $meetings
  */
 class CommitteesEntity extends Entity
@@ -37,7 +36,7 @@ class CommitteesEntity extends Entity
     {
         return Collection::from($this->committee_files)
             ->map(function (CommitteeFilesEntity $item): ?File {
-                return $item->uploads?->file();
+                return $item->uploads->file();
             })
             ->compact()
             ->toArray();
@@ -59,6 +58,9 @@ class CommitteesEntity extends Entity
     {
         return json_decode($this->members, true);
     }
+    /**
+     *  @return \vakata\collection\Collection<int,MeetingsEntity>
+     */
     public function getMeetings(): Collection
     {
         return $this->meetings;

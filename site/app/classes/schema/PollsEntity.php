@@ -49,7 +49,7 @@ class PollsEntity extends Entity
     }
     public function getInfoText(): string
     {
-        return $this->info_text;
+        return $this->info_text ?? "";
     }
     public function getCreated(): int
     {

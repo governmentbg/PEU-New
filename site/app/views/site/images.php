@@ -6,7 +6,6 @@
  * @var callable $upload
  * @var callable $asset
  * @var array<\vakata\files\File> $images
- * @var \vakata\intl\Intl $intl
  */
 ?>
 <?php if (count($images)) : ?>
@@ -16,11 +15,9 @@
                 <img id="largeImage" src="<?= $this->e($url($upload($images[0]->id(), [ 'w' => 900 ]))) ?>"
                     alt="<?= $this->e($images[0]->setting('title') ?? '') ?>">
                 <div class="page-gallery__navigation">
-                    <button class="page-gallery__navigation__prev" id="prevBtn"
-                        aria-label="<?= $this->e($intl('site.previous')) ?>">
+                    <button class="page-gallery__navigation__prev" id="prevBtn" aria-label="Previous">
                     </button>
-                    <button class="page-gallery__navigation__next" id="nextBtn"
-                        aria-label="<?= $this->e($intl('site.next')) ?>">
+                    <button class="page-gallery__navigation__next" id="nextBtn" aria-label="Next">
                     </button>
                 </div>
             </div>

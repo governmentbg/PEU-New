@@ -13,12 +13,12 @@ $path = ltrim($pagination->getPath(), '/');
 ?>
 
 <div class="d-dlex w-100 my-5">
-    <nav class="pagination" aria-label="<?= $this->e($intl('site.pagination')) ?>">
+    <nav class="pagination" aria-label="pagination nav">
         <ul class="pagination__list">
             <?php if ($pagination->hasFirst()) : ?>
                 <li>
                     <a href="<?= $this->e($url($path, array_merge($params, [ 'p' => $pagination->getFirst() ]))); ?>"
-                        class="pagination__link pagination__link--first disabled">
+                        class="pagination__link pagination__link--first ">
                         <span class="visually-hidden"><?= $this->e($intl('pagination.first')) ?></span>
                     </a>
                 </li>

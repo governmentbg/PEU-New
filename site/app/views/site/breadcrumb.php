@@ -9,7 +9,8 @@
  */
 ?>
 <div class="page-header">
-    <nav aria-label="<?= $this->e($intl('site.breadcrumb')) ?>">
+    <?php if (count($breadcrumb)) : ?>
+    <nav aria-label="breadcrumbs">
         <ol class="breadcrumbs">
             <?php foreach ($breadcrumb->getIterator() as $key => $item) : ?>
                 <?php if ($key === $breadcrumb->count() - 1) : ?>
@@ -24,6 +25,7 @@
             <?php endforeach; ?>
         </ol>
     </nav>
+    <?php endif; ?>
     <?php if (isset($title)) : ?>
         <h1 class="page-title mt-5"><?= $this->e($title) ?></h1>
     <?php endif ?>

@@ -32,8 +32,7 @@ class Router
         callable $callback,
         array $requirements = [],
         ?string $name = null
-    ): static
-    {
+    ): static {
         if (!is_array($url)) {
             $url = [ $url ];
         }
@@ -44,7 +43,8 @@ class Router
                 (new Route(
                     ($this->group ?? '') . $item,
                     [ 'callback' => $callback, 'pre' => $this->groups[$this->group] ?? [] ],
-                    $requirements)
+                    $requirements
+                )
                 )
                 ->setMethods($methods)
             );
@@ -62,32 +62,60 @@ class Router
 
         return $this;
     }
-    public function get(array|string $url, callable $callback, array $requirements = [], ?string $name = null): static
-    {
+    public function get(
+        array|string $url,
+        callable $callback,
+        array $requirements = [],
+        ?string $name = null
+    ): static {
         return $this->add('get', $url, $callback, $requirements, $name);
     }
-    public function post(array|string $url, callable $callback, array $requirements = [], ?string $name = null): static
-    {
+    public function post(
+        array|string $url,
+        callable $callback,
+        array $requirements = [],
+        ?string $name = null
+    ): static {
         return $this->add('post', $url, $callback, $requirements, $name);
     }
-    public function delete(array|string $url, callable $callback, array $requirements = [], ?string $name = null): static
-    {
+    public function delete(
+        array|string $url,
+        callable $callback,
+        array $requirements = [],
+        ?string $name = null
+    ): static {
         return $this->add('delete', $url, $callback, $requirements, $name);
     }
-    public function put(array|string $url, callable $callback, array $requirements = [], ?string $name = null): static
-    {
+    public function put(
+        array|string $url,
+        callable $callback,
+        array $requirements = [],
+        ?string $name = null
+    ): static {
         return $this->add('put', $url, $callback, $requirements, $name);
     }
-    public function head(array|string $url, callable $callback, array $requirements = [], ?string $name = null): static
-    {
+    public function head(
+        array|string $url,
+        callable $callback,
+        array $requirements = [],
+        ?string $name = null
+    ): static {
         return $this->add('head', $url, $callback, $requirements, $name);
     }
-    public function options(array|string $url, callable $callback, array $requirements = [], ?string $name = null): static
-    {
+    public function options(
+        array|string $url,
+        callable $callback,
+        array $requirements = [],
+        ?string $name = null
+    ): static {
         return $this->add('options', $url, $callback, $requirements, $name);
     }
-    public function patch(array|string $url, callable $callback, array $requirements = [], ?string $name = null): static
-    {
+    public function patch(
+        array|string $url,
+        callable $callback,
+        array $requirements = [],
+        ?string $name = null
+    ): static {
         return $this->add('patch', $url, $callback, $requirements, $name);
     }
     public function run(Request $request): Response

@@ -26,24 +26,27 @@
         <?php endif ?>
         <?php if (isset($share) && $share) : ?>
             <div class="col-6 col-md-auto ms-md-auto">
-                <div class="share-widget" aria-label="<?= $this->e($intl('site.social')) ?>">
+                <div class="share-widget" aria-label="social netwoorsk">
                     <h2 class="widget-title text-md-end"><?= $this->e($intl('record.share')); ?></h2>
                     <ul class="social-list">
                         <li>
-                            <a href="https://www.facebook.com/sharer/sharer.php?u=<?= $this->e($url->getScheme() . ':' . $url($share, [], true)); ?>"
-                                class="social-link social-link--facebook" title="facebook">
+                            <a href="https://www.facebook.com/sharer/sharer.php?u=<?= $this->e($url->getScheme()
+                                . ':' . $url($share, [], true)); ?>"
+                                class="social-link social-link--facebook">
                                 <span class="visually-hidden">facebook</span>
                             </a>
                         </li>
                         <li>
-                            <a href="https://www.linkedin.com/shareArticle?mini=true&url=<?= $this->e($url->getScheme() . ':' . $url($share, [], true)); ?>"
-                                class="social-link social-link--lin" title="linkedin">
+                            <a href="https://www.linkedin.com/shareArticle?mini=true&url=<?= $this->e($url->getScheme()
+                                . ':' . $url($share, [], true)); ?>"
+                                class="social-link social-link--lin">
                                 <span class="visually-hidden">linkedin</span>
                             </a>
                         </li>
                         <li>
-                            <a href="https://x.com/intent/tweet?url=<?= $this->e($url->getScheme() . ':' . $url($share, [], true)); ?>"
-                                class="social-link social-link--x" title="X">
+                            <a href="https://x.com/intent/tweet?url=<?= $this->e($url->getScheme() . ':'
+                                . $url($share, [], true)); ?>"
+                                class="social-link social-link--x">
                                 <span class="visually-hidden">x</span>
                             </a>
                         </li>

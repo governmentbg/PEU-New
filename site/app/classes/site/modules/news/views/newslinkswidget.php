@@ -12,7 +12,7 @@
  */
 ?>
 
-<?php if (count($news) && count($links)) : ?>
+<?php if (!is_null($news) && !is_null($links) && count($news) && count($links)) : ?>
     <div class="container">
         <section class="py-3">
             <?php if (isset($title)) : ?>
@@ -22,7 +22,7 @@
                     </div>
                     <div class="col-auto ms-auto">
                         <a class="u-btn u-btn--dark u-btn--s u-btn--right" href="<?= $this->e($url($link)) ?>">
-                            Всички новини
+                            <?= $this->e($intl('Всички новини')) ?>
                         </a>
                     </div>
                 </div>
@@ -41,7 +41,12 @@
                                         <?php if (isset($image) && $image) : ?>
                                             <div class="news-card__thumb">
                                                 <div class="news-card__thumb--blur">
-                                                    <img src="<?= $this->e($url($upload($image->id(), [ 'w' => 600 ]))) ?>"
+                                                    <img src="<?= $this->e($url(
+                                                        $upload(
+                                                            $image->id(),
+                                                            [ 'w' => 600 ]
+                                                        )
+                                                    )) ?>"
                                                         alt="<?= $this->e($image->setting('title') ?? '') ?>">
                                                 </div>
                                                 <img src="<?= $this->e($url($upload($image->id(), [ 'w' => 600 ]))) ?>"
