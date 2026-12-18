@@ -12,6 +12,7 @@ use webadmin\components\html\HTML;
 use webadmin\components\html\Table;
 use webadmin\modules\common\crud\CRUDModule;
 use vakata\di\DIContainer;
+use webadmin\components\html\TableColumn;
 use webadmin\modules\PermissionsModuleInterface;
 use webadmin\modules\site\TemplateInterface;
 use webadmin\modules\site\TemplateProviderInterface;
@@ -71,12 +72,21 @@ class DocumentsModule extends CRUDModule implements TemplateProviderInterface, P
         $table = parent::listingCallback($table);
         $langs = $service->getLanguages();
         $table
-            ->removeColumn('event')
+            ->removeColumn('document')
             ->removeColumn('content')
             ->removeColumn('created')
             ->removeColumn('updated')
             ->removeColumn('visible_beg')
             ->removeColumn('visible_end');
+
+        $table->getColumn('title')
+            ->setMap(function (mixed $v) {
+                if (strlen($v) > 50) {
+                    return mb_substr($v, 0, 150) . '...';
+                }
+                return $v;
+            });
+            
         $table
             ->getColumn('hidden')
                 ->setMap(function (mixed $v) {
@@ -105,6 +115,27 @@ class DocumentsModule extends CRUDModule implements TemplateProviderInterface, P
                             [ 'label' => $this->name . '.filters.lang', 'values' => $service->getLanguages() ]
                         ))
                 );
+
+        $table->addColumn(
+                (new TableColumn('tags.tag'))
+                    ->setMap(function (mixed $k, DocumentsEntity $row) {
+                        $tags = [];
+                        foreach ($row->tags as $tag) {
+                            /** @psalm-suppress PossiblyNullPropertyFetch */
+                            $tags[] = '<span class="ui horizontal label">' . $tag->name . '</span>';
+                        }
+                        return new HTML(implode('', $tags));
+                    })
+                    ->setSortable(false)
+                    ->setFilter(
+                        (new Form())
+                            ->addField(new Field(
+                                "multipleselect",
+                                [ 'name' => 'tags.tag[]' ],
+                                [ 'label' => $this->name . '.filters.tags', 'values' => $service->tags() ]
+                            ))
+                    )
+            );
 
         return $table;
     }

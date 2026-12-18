@@ -38,7 +38,9 @@ class ModulesService
         $this->db->begin();
         $settings = $this->db->all("SELECT name, settings FROM modules", [], 'name', true);
         $this->db->query("DELETE FROM modules");
+        $i = 0;
         foreach ($modules as $pos => $module) {
+           
             if (
                 !class_exists($module['classname']) ||
                 !in_array(ModuleInterface::class, class_implements($module['classname']) ?: [])
@@ -52,15 +54,16 @@ class ModulesService
                     $module['slug'],
                     $module['classname'],
                     $module['loaded'],
-                    $pos,
+                    $i,
                     $settings[$module['name']] ?? ''
                 ]
             );
+            $i++;
         }
         $this->db->commit();
         $this->cache->set(
             'modules',
-            $this->db->all("SELECT name, slug, classname, settings FROM modules WHERE loaded = 1 ORDER BY pos, name")
+            $this->db->all("SELECT name, slug, classname, settings FROM modules WHERE loaded = 1 ORDER BY pos ASC, name ASC")
         );
     }
 }

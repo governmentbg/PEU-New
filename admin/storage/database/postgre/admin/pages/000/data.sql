@@ -43,3 +43,9 @@ INSERT INTO menus (name, slug, is_default, site, lang, items) VALUES ('Долн�
 INSERT INTO menus (name, slug, is_default, site, lang, items) VALUES ('Фуутър', 'footer', 0, 1, 1, '[]');
 INSERT INTO menus (name, slug, is_default, site, lang, items) VALUES ('Bottom menu', 'menu_bottom', 0, 1, 2, '[]');
 INSERT INTO menus (name, slug, is_default, site, lang, items) VALUES ('Footer', 'footer', 0, 1, 2, '[]');
+
+INSERT INTO templates (name,base,is_default,child_default,widgets,zones) VALUES ('Информационна услуга с навигация','page_navigation',0,NULL,'{"widget_main":{"__hidden":"0","__zone":"main"}}','["main"]');
+INSERT INTO templates (name,base,is_default,child_default,widgets,zones) VALUES ('Категория услуги','category_services',0,NULL,'{"widget_main":{"__hidden":"0","__zone":"main"}}','["main"]');
+INSERT INTO templates (name,base,is_default,child_default,widgets,zones) VALUES ('Данъци','taxes',0,NULL,'{"widget_main":{"__hidden":"0","__zone":"main"}}','["main", "sidebar"]');
+INSERT INTO templates (name,base,is_default,child_default,widgets,zones) VALUES ('Локално търсене','local_search',0,NULL,'{"widget_main":{"__hidden":"0","__zone":"main"}}','["main"]');
+INSERT INTO templates (name,base,is_default,child_default,widgets,zones) VALUES ('Контакти','settlements',0,NULL,'{"widget_main":{"__hidden":"0","__zone":"main"}}','["main"]');

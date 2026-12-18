@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace admin\modules\site\videos;
 
-use admin\modules\site\videos\VideoWidget;
 use DateTime;
-use Override;
 use RuntimeException;
 use schema\VideosEntity;
 use webadmin\components\html\Field;
@@ -185,7 +183,8 @@ class VideosModule extends CRUDModule implements
             ->setType('image')
             ->setOption('editor', true);
         $form->getField('file')
-            ->setType('file');
+            ->setType('file')
+            ->setOption('types', 'mp4');
         $form->getField('content')
             ->setType('richtext');
         $form->getField('hidden')

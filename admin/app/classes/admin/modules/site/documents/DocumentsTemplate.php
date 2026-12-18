@@ -34,10 +34,10 @@ class DocumentsTemplate implements TemplateInterface
     }
     public function getZones(): array
     {
-        return [];
+        return ["main", "sidebar"];
     }
     public function wildcard(): bool
     {
-        return false;
+        return true;
     }
 }

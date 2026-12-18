@@ -69,10 +69,6 @@ class NewsModule extends BaseNewsModule implements PermissionsModuleInterface
             ->removeColumn('created')
             ->removeColumn('updated');
 
-        foreach ($table->getRows() as $row) {
-            $row->removeOperation('tags');
-        }
-
         return $table;
     }
     public function formCallback(Form $form): Form

@@ -16,6 +16,7 @@ use vakata\database\schema\Entity;
  * @property \vakata\collection\Collection<int,LanguagesEntity> $languages via site_lang
  * @property \vakata\collection\Collection<int,UsersEntity> $users via user_site
  * @property ?TreeStructEntity $tree_struct
+ * @property \vakata\collection\Collection<int,ContactsEntity> $contacts
  * @property \vakata\collection\Collection<int,GalleriesEntity> $galleries
  * @property \vakata\collection\Collection<int,NewsEntity> $news
  * @property \vakata\collection\Collection<int,RedirectsEntity> $redirects

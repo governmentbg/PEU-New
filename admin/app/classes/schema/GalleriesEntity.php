@@ -23,9 +23,7 @@ use vakata\database\schema\Entity;
  * @property \vakata\collection\Collection<int,TagsEntity> $tags via gallery_tags
  * @property LanguagesEntity $languages
  * @property ?SitesEntity $sites
- * @property \vakata\collection\Collection<int,EventsEntity> $events
  * @property \vakata\collection\Collection<int,GalleryImagesEntity> $gallery_images
- * @property \vakata\collection\Collection<int,NewsEntity> $news
  */
 class GalleriesEntity extends Entity
 {

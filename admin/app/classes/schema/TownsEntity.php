@@ -21,6 +21,7 @@ use vakata\database\schema\Entity;
  * @property string $created
  * @property ?string $updated
  * @property LanguagesEntity $languages
+ * @property \vakata\collection\Collection<int,ContactsEntity> $contacts
  * @property \vakata\collection\Collection<int,TownImagesEntity> $town_images
  */
 class TownsEntity extends Entity

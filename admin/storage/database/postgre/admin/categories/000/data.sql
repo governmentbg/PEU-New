@@ -1,0 +1,10 @@
+INSERT INTO modules (name, slug, loaded, classname, pos) VALUES ('categories', 'categories', 1, '\admin\modules\site\categories\categories\CategoriesModule', 30);
+INSERT INTO modules (name, slug, loaded, classname, pos) VALUES ('keywords', 'keywords', 1, '\admin\modules\site\categories\keywords\KeywordsModule', 30);
+INSERT INTO permissions (perm, created) VALUES ('categories', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('keywords', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('categories/create', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('categories/update', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('categories/delete', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('keywords/create', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('keywords/update', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;
+INSERT INTO permissions (perm, created) VALUES ('keywords/delete', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;

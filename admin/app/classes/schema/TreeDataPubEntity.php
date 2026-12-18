@@ -28,7 +28,7 @@ use vakata\database\schema\Entity;
  * @property TreeStructEntity $tree_struct
  * @property TemplatesEntity $templates
  * @property UsersEntity $users
- * @property \vakata\collection\Collection<int,SubscriptionsEntity> $subscriptions_lang
+ * @property \vakata\collection\Collection<int,SubscriptionsEntity> $subscriptions_page
  */
 class TreeDataPubEntity extends Entity
 {

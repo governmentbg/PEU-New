@@ -38,6 +38,14 @@ class TownsModule extends CRUDModule implements TemplateProviderInterface
             TownsService::class
         );
     }
+    public function onDashboard(): bool
+    {
+        return false;
+    }
+    public function inMenu(): bool
+    {
+        return false;
+    }
     public function canRead(): bool
     {
         return false;

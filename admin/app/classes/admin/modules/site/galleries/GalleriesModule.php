@@ -82,10 +82,6 @@ class GalleriesModule extends BaseGalleriesModule implements PermissionsModuleIn
         $table->removeColumn('created');
         $table->removeColumn('updated');
 
-        foreach ($table->getRows() as $row) {
-            $row->removeOperation('tags');
-        }
-
         return $table;
     }
     public function formCallback(Form $form): Form

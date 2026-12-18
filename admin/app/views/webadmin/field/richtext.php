@@ -132,34 +132,51 @@
                             document_base_url: "<?= $url('') ?>",
                             relative_urls: false,
                             file_picker_callback: function(callback, value, meta) {
+                                var url = meta.filetype == 'image' ?
+                                        "<?= $url('uploads') . '#add' ?>" :
+                                        "<?= $url('file_link_picker') . '#add' ?>";
+
                                 $('#picker-modal')
                                     .html(
                                         '<iframe class="module-field-iframe" src="" width="100%" height="80vh">'+
                                         '</iframe>'
                                     )
                                     .find('iframe')
-                                        .off('load')
-                                        .on('load', function () {
-                                            var iframe = this.contentWindow;
-                                            if (iframe.selectedPromise) {
-                                                iframe.selectedPromise.then(function (vv) {
+                                    .off('load')
+                                    .on('load', function() {
+                                        var iframe = this.contentWindow;
+                                        if (iframe.selectedPromise) {
+                                            iframe.selectedPromise.then(function(vv) {
+                                                if (vv.hasOwnProperty('url') && !vv.hasOwnProperty('change')) {
+                                                    callback(vv.url, {
+                                                        text: vv.title
+                                                    });
+                                                    $('#picker-modal').modal('hide');
+                                                } else if (vv.hasOwnProperty('change')) {
+                                                    //change iframe.src to vv.url
+                                                    $('#picker-modal').find('iframe').attr('src', vv.url);
+                                                } else {
                                                     var url = vv.html.find('[data-url]').data('url');
-                                                    $.get(
-                                                        url + '?info=1'
-                                                    )
-                                                        .done(function (file) {
-                                                            callback(file.url)
+                                                    $.get(url + '?info=1')
+                                                    .done(function(file) {
+                                                        console.log(file);
+                                                        callback(file.url, {
+                                                            text: file.document_title != '' 
+                                                                ? file.document_title
+                                                                : file.name
                                                         })
-                                                        .always(function () {
-                                                            $('#picker-modal').modal('hide');
-                                                        })
-                                                });
-                                            } else {
-                                                $('#picker-modal').modal('hide');
-                                            }
-                                        })
-                                        .attr('src', "<?= $url('uploads') . '#add' ?>")
-                                        .end()
+                                                    })
+                                                    .always(function() {
+                                                        $('#picker-modal').modal('hide');
+                                                    })
+                                                }
+                                            });
+                                        } else {
+                                            $('#picker-modal').modal('hide');
+                                        }
+                                    })
+                                    .attr('src', url)
+                                    .end()
                                     .modal('show');
                             },
                             height: '400px',

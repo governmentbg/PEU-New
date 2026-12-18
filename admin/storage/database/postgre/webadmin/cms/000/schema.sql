@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS languages (
 CREATE TABLE IF NOT EXISTS tags (
   tag SERIAL NOT NULL,
   lang int  NOT NULL,
-  name varchar(100) NOT NULL,
+  name varchar(255) NOT NULL,
   PRIMARY KEY (tag),
   CONSTRAINT FK_TAGS_LANGUAGE FOREIGN KEY (lang) REFERENCES languages (lang)
 );

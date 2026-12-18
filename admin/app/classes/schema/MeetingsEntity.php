@@ -25,7 +25,6 @@ use vakata\database\schema\Entity;
  * @property ?string $video_live
  * @property ?CommitteesEntity $committees
  * @property LanguagesEntity $languages
- * @property \vakata\collection\Collection<int,MeetingFilesEntity> $meeting_files
  */
 class MeetingsEntity extends Entity
 {

@@ -19,7 +19,6 @@ use vakata\database\schema\Entity;
  * @property string $visible_beg
  * @property ?string $visible_end
  * @property LanguagesEntity $languages
- * @property \vakata\collection\Collection<int,CommitteeFilesEntity> $committee_files
  * @property \vakata\collection\Collection<int,MeetingsEntity> $meetings
  */
 class CommitteesEntity extends Entity

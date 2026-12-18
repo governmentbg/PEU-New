@@ -12,10 +12,10 @@ use vakata\database\schema\Entity;
  * @property int $page
  * @property int $lang
  * @property string $created
- * @property ?string $unsubscribed
  * @property ?string $confirmed
+ * @property ?string $unsubscribed
  * @property SubscribersEntity $subscribers
- * @property TreeDataPubEntity $lang_tree_data_pub
+ * @property TreeDataPubEntity $page_tree_data_pub
  */
 class SubscriptionsEntity extends Entity
 {

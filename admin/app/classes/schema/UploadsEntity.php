@@ -20,19 +20,16 @@ use vakata\files\File;
  * @property \vakata\collection\Collection<int,CollectionsEntity> $collections via upload_collections
  * @property \vakata\collection\Collection<int,UsersEntity> $users via upload_user
  * @property \vakata\collection\Collection<int,BannerImagesEntity> $banner_images
- * @property \vakata\collection\Collection<int,CommitteeFilesEntity> $committee_files
  * @property \vakata\collection\Collection<int,DocumentFilesEntity> $document_files
- * @property \vakata\collection\Collection<int,EventFilesEntity> $event_files
- * @property \vakata\collection\Collection<int,EventsEntity> $events
  * @property \vakata\collection\Collection<int,GalleryImagesEntity> $gallery_images
+ * @property \vakata\collection\Collection<int,JobsEntity> $jobs_approved_candidates
+ * @property \vakata\collection\Collection<int,JobsEntity> $jobs_upload
  * @property \vakata\collection\Collection<int,UsersEntity> $users_avatar
  * @property \vakata\collection\Collection<int,UploadsVersionsEntity> $uploads_versions
  * @property \vakata\collection\Collection<int,VideosEntity> $videos_file
  * @property \vakata\collection\Collection<int,VideosEntity> $videos_image
- * @property \vakata\collection\Collection<int,MeetingFilesEntity> $meeting_files
  * @property \vakata\collection\Collection<int,NewsFilesEntity> $news_files
  * @property \vakata\collection\Collection<int,NewsImagesEntity> $news_images
- * @property \vakata\collection\Collection<int,ProcurementFilesEntity> $procurement_files
  * @property \vakata\collection\Collection<int,TownImagesEntity> $town_images
  * @property \vakata\collection\Collection<int,VideoFilesEntity> $video_files
  */

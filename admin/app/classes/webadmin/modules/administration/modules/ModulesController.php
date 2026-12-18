@@ -42,7 +42,7 @@ class ModulesController
                         ->addField(
                             new Field(
                                 'text',
-                                [ 'name' => 'name', 'disabled' => true ],
+                                [ 'name' => 'name', 'readonly' => true ],
                                 [ 'label' => 'modules.columns.name' ]
                             )
                         )
@@ -89,7 +89,7 @@ class ModulesController
     }
     public function postIndex(Request $req, Response $res, Url $url): Response
     {
-        $this->service->setModules(json_decode($req->getPost('modules'), true) ?? []);
+        $this->service->setModules($req->getPost('modules') ?? []);
         return $res->withStatus(303)->withHeader('Location', $url->linkTo($url->getSegment(0)));
     }
 }

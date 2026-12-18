@@ -22,6 +22,13 @@ class NewsTemplate implements TemplateInterface
         return (new Form())
             ->addField(
                 new Field(
+                    'text',
+                    [ 'name'    => 'subtitle' ],
+                    [ 'label'   => 'news.templates.subtitle', 'translate' => true ]
+                )
+            )
+            ->addField(
+                new Field(
                     'checkbox',
                     [ 'name'    => 'image' ],
                     [ 'label'   => 'news.templates.news.image' ]
@@ -42,6 +49,7 @@ class NewsTemplate implements TemplateInterface
                 )
             )
             ->setLayout([
+                ['subtitle'],
                 [ 'image:2', 'tags[]:10', 'count:4' ]
             ])
             ->populate($data);

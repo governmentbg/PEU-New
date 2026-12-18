@@ -40,7 +40,7 @@ if (!is_array($value)) {
 $config = array_merge([
     'min'       => null,
     'max'       => null,
-    'new'       => 15
+    'new'       => 35
 ], $field->getOptions());
 unset($config['form']);
 $value = array_values($value);

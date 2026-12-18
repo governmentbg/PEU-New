@@ -283,7 +283,10 @@ class CRUDService implements CRUDServiceInterface
         }
         if ($options['l'] !== 'all') {
             $repository->limit($options['l'], ((int)$options['p'] - 1) * $options['l']);
+        } else {
+            $repository = $this->readQuery();
         }
+   
         foreach ($options as $k => $v) {
             switch ($k) {
                 case 'd':

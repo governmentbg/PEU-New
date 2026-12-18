@@ -1,0 +1,2 @@
+INSERT INTO modules (name, slug, loaded, classname, pos) VALUES ('file_link_picker', 'file_link_picker', 1, '\admin\modules\system\file_link_picker\FileLinkPickerModule', 28);
+INSERT INTO permissions (perm, created) VALUES ('file_link_picker', NOW()) ON CONFLICT (perm) DO UPDATE SET created = excluded.created;

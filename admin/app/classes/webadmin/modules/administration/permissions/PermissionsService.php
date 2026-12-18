@@ -50,15 +50,17 @@ class PermissionsService
                 $this->usrm->deletePermission($permission);
             }
         }
-        $admins = $this->usrm->getGroup($this->admins);
-        foreach ($permissions as $permission) {
-            if (!$this->usrm->permissionExists($permission)) {
-                $this->usrm->addPermission($permission);
+        if(!empty($this->admins)) {
+            $admins = $this->usrm->getGroup($this->admins);
+            foreach ($permissions as $permission) {
+                if (!$this->usrm->permissionExists($permission)) {
+                    $this->usrm->addPermission($permission);
+                }
+                if (!$admins->hasPermission($permission)) {
+                    $admins->addPermission($permission);
+                }
             }
-            if (!$admins->hasPermission($permission)) {
-                $admins->addPermission($permission);
-            }
+            $this->usrm->saveGroup($admins);
         }
-        $this->usrm->saveGroup($admins);
     }
 }
